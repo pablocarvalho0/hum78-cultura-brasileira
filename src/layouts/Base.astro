@@ -1,0 +1,109 @@
+---
+import "@/styles/theme.css";
+import { site } from "@/data/schema";
+import Cabecalho from "@/components/sections/Cabecalho.astro";
+import Rodape from "@/components/sections/Rodape.astro";
+
+interface Props {
+  titulo?: string;
+  descricao?: string;
+  /** Rota atual, para marcar a navegação. */
+  atual: "inicio" | "sala-de-musica" | "portfolio";
+}
+
+const { titulo, descricao = site.meta.descricao, atual } = Astro.props;
+const tituloCompleto = titulo ? `${titulo} · HUM-78` : site.meta.titulo;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const favicon = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/favicon.svg`;
+---
+
+<!doctype html>
+<html lang={site.meta.idioma} data-mode="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#f7efdd" />
+    <link rel="icon" type="image/svg+xml" href={favicon} />
+    <meta name="generator" content={Astro.generator} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonical} />
+    <!-- Tema: abre SEMPRE no claro (não segue o sistema); o escuro só se o botão foi usado. -->
+    <script is:inline>
+      try {
+        if (localStorage.getItem("hum78-mode") === "dark")
+          document.documentElement.dataset.mode = "dark";
+      } catch {
+        /* sem localStorage: fica no claro */
+      }
+    </script>
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a
+      href="#conteudo"
+      class="sr-only z-50 rounded-md bg-urucum px-4 py-3 font-semibold text-accent-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+    >
+      Pular para o conteúdo
+    </a>
+    <Cabecalho atual={atual} />
+    <main id="conteudo" class="flex-1">
+      <slot />
+    </main>
+    <Rodape />
+    <script>
+      // Motion: entrada discreta dos cartões ([data-reveal]) e grafismos que se desenham ao
+      // rolar ([data-draw]). O conteúdo nasce visível no HTML; nada disso roda com
+      // prefers-reduced-motion.
+      import { animate, inView } from "motion";
+
+      const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduzir) {
+        document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el, i) => {
+          const r = el.getBoundingClientRect();
+          const naTela = r.top < window.innerHeight;
+          el.style.opacity = "0";
+          const entrar = () =>
+            animate(
+              el,
+              { opacity: [0, 1], y: [18, 0] },
+              { duration: 0.55, ease: "easeOut", delay: naTela ? i * 0.08 : 0 },
+            );
+          if (naTela) entrar();
+          else
+            inView(
+              el,
+              () => {
+                entrar();
+              },
+              { amount: 0.15 },
+            );
+        });
+        document.querySelectorAll<SVGSVGElement>("svg[data-draw]").forEach((svg) => {
+          const linhas = svg.querySelectorAll<SVGPathElement>("path");
+          linhas.forEach((p) => {
+            p.style.strokeDasharray = "1";
+            p.style.strokeDashoffset = "1";
+          });
+          inView(
+            svg,
+            () => {
+              linhas.forEach((p, i) =>
+                animate(
+                  p,
+                  { strokeDashoffset: [1, 0] },
+                  { duration: 1.4, delay: i * 0.18, ease: "easeInOut" },
+                ),
+              );
+            },
+            { amount: 0.4 },
+          );
+        });
+      }
+    </script>
+  </body>
+</html>

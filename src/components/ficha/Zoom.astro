@@ -1,0 +1,41 @@
+---
+import { X } from "lucide-react";
+---
+
+<dialog
+  id="zoom"
+  class="m-auto max-h-[100dvh] w-full max-w-5xl bg-transparent p-2 text-palha backdrop:bg-black/85 sm:p-4"
+  aria-label="Imagem ampliada"
+>
+  <div class="flex justify-end">
+    <button
+      type="button"
+      data-fechar
+      class="mb-2 inline-flex min-h-11 items-center gap-2 rounded-full bg-palha px-4 font-semibold text-jenipapo"
+    >
+      <X className="size-5" aria-hidden /> Fechar
+    </button>
+  </div>
+  <img src="" alt="" class="mx-auto max-h-[78dvh] w-auto rounded-lg object-contain" />
+  <p class="mx-auto mt-3 max-w-3xl text-center text-[1rem] text-white" data-legenda></p>
+</dialog>
+
+<script>
+  const dlg = document.getElementById("zoom") as HTMLDialogElement | null;
+  if (dlg) {
+    const img = dlg.querySelector("img")!;
+    const leg = dlg.querySelector<HTMLElement>("[data-legenda]")!;
+    document.querySelectorAll<HTMLButtonElement>("button[data-zoom]").forEach((b) =>
+      b.addEventListener("click", () => {
+        img.src = b.dataset.zoom!;
+        img.alt = b.dataset.zoomAlt ?? "";
+        leg.textContent = b.dataset.zoomLegenda || b.dataset.zoomAlt || "";
+        dlg.showModal();
+      }),
+    );
+    dlg.querySelector("[data-fechar]")!.addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => {
+      if (e.target === dlg) dlg.close();
+    });
+  }
+</script>

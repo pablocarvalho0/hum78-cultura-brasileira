@@ -1,0 +1,248 @@
+---
+import { Image } from "astro:assets";
+import Base from "@/layouts/Base.astro";
+import Grafismo from "@/components/Grafismo.astro";
+import Figura from "@/components/ficha/Figura.astro";
+import Video from "@/components/ficha/Video.astro";
+import Zoom from "@/components/ficha/Zoom.astro";
+import VideoScript from "@/components/ficha/VideoScript.astro";
+import ficha from "@/data/ficha.json";
+import { imagemFicha } from "@/lib/imagens";
+
+// Conteúdo copiado verbatim do artefato original (scripts/extrai-fontes.py).
+const secaoDoCampo = Object.fromEntries(
+  ficha.secoes.flatMap((s) => s.campos.map((c) => [c.id, s.id])),
+);
+const N = ficha.teclas.length;
+// Teclas pretas entre as brancas, nas mesmas posições do original (padrão de piano).
+const pretas = [1, 2, 4, 5, 6, 8, 9, 11, 12, 13, 15, 16];
+---
+
+<Base
+  atual="sala-de-musica"
+  titulo="Ficha: Sala de Piano e Sala de Música do DepCult"
+  descricao="Ficha de bem cultural, categoria Lugares: a Sala de Piano e a Sala de Música do DepCult, no H8 do ITA. Trabalho em dupla para HUM-78."
+>
+  <article>
+    <header class="mx-auto max-w-6xl px-4 pt-8 sm:px-6 sm:pt-12">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="mb-3 text-[0.95rem] font-semibold text-urucum">{ficha.eyebrow}</p>
+          <h1 class="text-[clamp(2.2rem,7vw,4.2rem)] font-black">{ficha.titulo}</h1>
+          <p class="mt-3 text-lg text-jenipapo-2">{ficha.sub}</p>
+        </div>
+        <Image
+          src={imagemFicha(ficha.logo.src)}
+          alt={ficha.logo.alt}
+          width={120}
+          class="w-20 flex-none sm:w-28"
+          loading="eager"
+        />
+      </div>
+      <p class="mt-4 font-semibold">{ficha.autores}</p>
+      <p class="mt-3 max-w-[68ch] text-jenipapo-2">{ficha.sobre}</p>
+      <Figura
+        src={ficha.capa.src}
+        alt={ficha.capa.alt}
+        legenda={ficha.capa.legenda}
+        grande
+        eager
+        class="mt-6"
+      />
+
+      <nav aria-label="Campos da ficha" class="mt-8">
+        <div class="overflow-x-auto pb-2">
+          <div class="relative mx-auto flex w-max min-w-full">
+            {ficha.teclas.map((t) => (
+              <a
+                href={`#${t.href}`}
+                title={t.titulo}
+                aria-label={t.titulo}
+                data-tecla={secaoDoCampo[t.href]}
+                class="flex h-36 min-w-11 flex-1 items-end justify-center rounded-b-md border border-jenipapo bg-palha-clara pb-2 font-display text-lg font-bold text-jenipapo no-underline shadow-[inset_0_-6px_0_var(--argila)] transition-colors hover:bg-urucum-claro focus-visible:z-20 dark:bg-[#f3ead8] dark:text-[#131726]"
+              >
+                {t.n}
+              </a>
+            ))}
+            {pretas.map((i) => (
+              <span
+                aria-hidden="true"
+                class="pointer-events-none absolute top-0 z-10 h-[5.5rem] w-[3.2%] min-w-6 -translate-x-1/2 rounded-b-md bg-jenipapo dark:bg-[#131726]"
+                style={`left:${((i / N) * 100).toFixed(4)}%`}
+              />
+            ))}
+          </div>
+        </div>
+        <p class="mt-2 text-[0.95rem] text-texto-suave">{ficha.teclasLegenda}</p>
+      </nav>
+    </header>
+
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <Video {...ficha.videoAbertura} id="video-abertura" />
+    </div>
+
+    <Grafismo tipo="losangos" class="mt-6 h-8" />
+
+    <!-- As quatro partes da ficha em abas (hash: #s1..#s4 ou o campo #f-...) -->
+    <div class="sticky top-0 z-30 border-b border-border bg-palha/95 backdrop-blur" data-abas-ficha>
+      <div
+        role="tablist"
+        aria-label="Partes da ficha"
+        class="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-2 py-2 [scrollbar-width:none] sm:px-4"
+      >
+        {ficha.secoes.map((s, i) => (
+          <a
+            role="tab"
+            href={`#${s.id}`}
+            id={`aba-${s.id}`}
+            aria-controls={s.id}
+            aria-selected={i === 0 ? "true" : "false"}
+            class="inline-flex min-h-11 flex-none items-center gap-2 rounded-full px-4 font-semibold text-texto-suave no-underline aria-selected:bg-jenipapo aria-selected:text-palha"
+          >
+            <span class="font-display">{s.n}</span> {s.titulo}
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+      {ficha.secoes.map((s) => (
+        <section
+          id={s.id}
+          role="tabpanel"
+          aria-labelledby={`aba-${s.id}`}
+          class="scroll-mt-20 py-8"
+          data-painel
+        >
+          <header class="mb-6 flex items-baseline gap-3">
+            <span class="font-display text-4xl font-black text-urucum">{s.n}</span>
+            <h2 class="text-3xl sm:text-4xl">{s.titulo}</h2>
+          </header>
+          <div class="grid gap-6">
+            {s.campos.map((c) => (
+              <article
+                id={c.id}
+                class:list={[
+                  "scroll-mt-24 rounded-2xl border p-5 sm:p-6",
+                  c.tipo === "historia"
+                    ? "border-2 border-urucum bg-argila"
+                    : "border-border bg-card",
+                ]}
+              >
+                <div class="mb-3 flex flex-wrap items-center gap-3">
+                  <span class="rounded-md bg-urucum-claro px-2 py-0.5 font-mono text-sm font-bold text-urucum">
+                    {c.codigo}
+                  </span>
+                  <h3 class="text-2xl">{c.titulo}</h3>
+                  {c.tipo === "historia" && (
+                    <span class="rounded-full bg-jenipapo px-3 py-1 text-sm font-semibold text-palha">
+                      Em destaque: O Iteano, 1984
+                    </span>
+                  )}
+                </div>
+                {c.html && (
+                  <div
+                    class:list={[
+                      "prosa",
+                      c.tipo === "tempo" && "linha-tempo",
+                      c.tipo === "historia" && "recorte-jornal",
+                    ]}
+                    set:html={c.html}
+                  />
+                )}
+                {c.imagens.length > 0 && (
+                  <div
+                    class:list={[
+                      "mt-5 grid gap-5",
+                      c.imagens.some((m) => m.grande) && c.imagens.length > 1
+                        ? "md:grid-cols-2"
+                        : c.imagens.length > 1 && "sm:grid-cols-2",
+                      c.tipo === "historia" && "recortes",
+                    ]}
+                  >
+                    {c.imagens.map((m) => (
+                      <Figura src={m.src} alt={m.alt} legenda={m.legenda} grande={m.grande} />
+                    ))}
+                  </div>
+                )}
+                {c.video && <Video {...c.video} id={`video-${c.id}`} />}
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+
+      <aside
+        class="mt-4 rounded-2xl border border-dashed border-jenipapo p-5 text-[0.95rem] text-jenipapo-2"
+        aria-label="Créditos da ficha"
+      >
+        {ficha.rodape}
+      </aside>
+    </div>
+  </article>
+  <Zoom />
+  <VideoScript />
+</Base>
+
+<style is:global>
+  .linha-tempo ul {
+    list-style: none;
+    padding-left: 1.4rem;
+    border-left: 3px solid var(--urucum);
+  }
+  .linha-tempo li {
+    position: relative;
+    margin: 0 0 0.9em;
+  }
+  .linha-tempo li::before {
+    content: "";
+    position: absolute;
+    left: -2.05rem;
+    top: 0.45em;
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 50%;
+    background: var(--card);
+    border: 3px solid var(--urucum);
+  }
+  .linha-tempo li b {
+    color: var(--urucum);
+  }
+  .recorte-jornal blockquote {
+    font-family: "Courier New", Courier, ui-monospace, monospace;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    background: var(--palha-clara);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--urucum);
+    box-shadow: 0 10px 24px -14px rgb(26 32 54 / 0.45);
+  }
+  @media (min-width: 640px) {
+    .recortes figure:nth-child(1) button {
+      transform: rotate(-1.2deg);
+    }
+    .recortes figure:nth-child(2) button {
+      transform: rotate(1deg);
+    }
+  }
+  .recortes img {
+    aspect-ratio: 9 / 16;
+    object-position: top;
+  }
+</style>
+
+<script>
+  // Abas da ficha com roteamento por hash. Sem JS, as quatro partes aparecem em sequência.
+  const paineis = [...document.querySelectorAll<HTMLElement>("[data-painel]")];
+  const abas = [...document.querySelectorAll<HTMLAnchorElement>("[role=tab]")];
+  function mostrar(rolar: boolean) {
+    const hash = decodeURIComponent(location.hash.slice(1));
+    const alvo = hash ? document.getElementById(hash) : null;
+    const painel = (alvo?.closest("[data-painel]") as HTMLElement | null) ?? paineis[0];
+    paineis.forEach((p) => (p.hidden = p !== painel));
+    abas.forEach((a) => a.setAttribute("aria-selected", String(a.hash === `#${painel.id}`)));
+    if (rolar && alvo) alvo.scrollIntoView({ block: "start" });
+  }
+  window.addEventListener("hashchange", () => mostrar(true));
+  mostrar(Boolean(location.hash));
+</script>

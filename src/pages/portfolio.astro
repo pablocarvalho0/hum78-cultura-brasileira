@@ -1,0 +1,180 @@
+---
+import Base from "@/layouts/Base.astro";
+import Grafismo from "@/components/Grafismo.astro";
+import portfolio from "@/data/portfolio.json";
+import { withBase } from "@/lib/utils";
+
+// Conteúdo copiado verbatim do artefato original (scripts/extrai-fontes.py).
+// Links "@/rota/" apontam para as rotas do próprio site (antes iam para o claude.ai).
+const rotas = (html: string) => html.replaceAll('href="@/', `href="${withBase("/")}`);
+const rota = (href: string) => (href.startsWith("@/") ? withBase(href.slice(2)) : href);
+const { abas, paineis } = portfolio;
+const inicio = paineis.inicio;
+const outros = abas.filter((a) => a.id !== "inicio");
+type Painel = (typeof paineis)["conceito"];
+---
+
+<Base
+  atual="portfolio"
+  titulo="Portfólio do exame"
+  descricao="Portfólio individual do exame de HUM-78 Cultura Brasileira: o aprendizado do semestre em conceito, procedimento e atitude, com fontes e uso de IA."
+>
+  <header class="mx-auto max-w-4xl px-4 pt-8 pb-6 sm:px-6 sm:pt-12">
+    <p class="mb-3 text-[0.95rem] font-semibold text-urucum">{portfolio.meta}</p>
+    <h1 class="max-w-[16ch] text-[clamp(2.2rem,7vw,4rem)] font-black">{portfolio.titulo}</h1>
+    <p class="mt-4 max-w-[62ch] text-lg text-jenipapo-2" set:html={portfolio.lead} />
+    <p class="mt-4 text-[0.98rem] text-texto-suave [&_b]:text-jenipapo" set:html={portfolio.quem} />
+  </header>
+  <Grafismo tipo="tranca" class="h-7" />
+
+  <nav
+    class="sticky top-0 z-30 border-b border-border bg-palha/95 backdrop-blur"
+    aria-label="Seções do portfólio"
+  >
+    <div
+      role="tablist"
+      class="mx-auto flex max-w-4xl gap-1 overflow-x-auto px-2 py-2 [scrollbar-width:none] sm:px-4"
+    >
+      {abas.map((a, i) => (
+        <a
+          role="tab"
+          id={`aba-${a.id}`}
+          href={`#${a.id}`}
+          aria-controls={`p-${a.id}`}
+          aria-selected={i === 0 ? "true" : "false"}
+          class="inline-flex min-h-11 flex-none items-center rounded-full px-4 font-semibold text-texto-suave no-underline aria-selected:bg-jenipapo aria-selected:text-palha"
+        >
+          {a.rotulo}
+        </a>
+      ))}
+    </div>
+  </nav>
+
+  <div class="mx-auto max-w-4xl px-4 sm:px-6">
+    <section id="p-inicio" role="tabpanel" aria-labelledby="aba-inicio" class="py-8" data-painel>
+      <h2 class="mb-2 text-3xl sm:text-4xl">{inicio.titulo}</h2>
+      <p class="mb-6 max-w-[62ch] text-texto-suave" set:html={inicio.intro} />
+      <ol class="mb-8 grid gap-3 sm:grid-cols-3" aria-label="Os três eixos do portfólio">
+        {inicio.eixos.map((e, i) => (
+          <li
+            class:list={[
+              "rounded-xl border border-border p-4",
+              i === 1 ? "bg-urucum-claro" : "bg-argila",
+            ]}
+            data-reveal
+          >
+            <small class="block text-sm font-bold text-urucum">{e.rotulo}</small>
+            <b class="mb-1 block font-display text-xl">{e.titulo}</b>
+            <p class="m-0 text-[1rem]" set:html={e.texto} />
+          </li>
+        ))}
+      </ol>
+      <h3 class="mb-3 text-2xl">{inicio.trabalhosTitulo}</h3>
+      <div class="mb-8 grid gap-3 sm:grid-cols-2">
+        {inicio.trabalhos.map((t) => (
+          <a
+            href={rota(t.href)}
+            class="block rounded-xl border-2 border-jenipapo p-4 text-jenipapo no-underline transition-colors hover:bg-card"
+          >
+            <small class="text-[0.9rem] text-texto-suave">{t.tipo}</small>
+            <b class="my-1 block font-display text-xl">{t.titulo}</b>
+            <span class="font-bold text-urucum">{t.acao}</span>
+          </a>
+        ))}
+      </div>
+      <h3 class="mb-4 text-2xl">{inicio.percursoTitulo}</h3>
+      <ol class="m-0 list-none border-l-[3px] border-border pl-5">
+        {inicio.percurso.map((p) => (
+          <li class="relative mb-4 before:absolute before:top-[0.45em] before:-left-[1.95rem] before:size-[0.85rem] before:rounded-full before:border-[3px] before:border-urucum before:bg-palha before:content-['']">
+            <b class="block text-sm text-urucum">{p.quando}</b>
+            <span set:html={p.html} />
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    {outros.map((a) => {
+      const p = paineis[a.id as keyof typeof paineis] as Painel;
+      return (
+        <section
+          id={`p-${a.id}`}
+          role="tabpanel"
+          aria-labelledby={`aba-${a.id}`}
+          class="py-8"
+          data-painel
+        >
+          <h2 class="mb-2 text-3xl sm:text-4xl">{p.titulo}</h2>
+          {p.intro && <p class="mb-6 max-w-[62ch] text-texto-suave" set:html={p.intro} />}
+          <div class="grid gap-4">
+            {p.fichas.map((f) => (
+              <article class="ficha-portfolio rounded-xl border border-border bg-card p-5">
+                <span class="mb-2 inline-block rounded-md bg-urucum-claro px-2 py-0.5 text-sm font-bold text-urucum">
+                  {f.codigo}
+                </span>
+                <h3 class="mb-2 text-[1.35rem]" set:html={f.titulo} />
+                <div class="prosa" set:html={rotas(f.html)} />
+              </article>
+            ))}
+            {a.id === "fontes" && (
+              <article class="ficha-portfolio rounded-xl border border-dashed border-jenipapo bg-argila p-5">
+                <span class="mb-2 inline-block rounded-md bg-palha-clara px-2 py-0.5 text-sm font-bold text-urucum">
+                  Nota do site
+                </span>
+                <h3 class="mb-2 text-[1.35rem]">Sobre os grafismos deste site</h3>
+                <div class="prosa">
+                  <p>
+                    As faixas e tramas deste site (linhas de rio em zigue-zague, losangos encadeados
+                    e faixas trançadas como cestaria) são desenhos geométricos originais, feitos
+                    para este trabalho. De propósito, não copiam o grafismo de nenhum povo
+                    específico, como o Kusiwa wajãpi, o Kene huni kuin ou a cerâmica marajoara:
+                    esses grafismos são patrimônio dos povos que os criaram, e a arte Kusiwa é
+                    registrada pelo IPHAN como patrimônio cultural do Brasil. Usá-los como enfeite
+                    contradiria o que a disciplina ensina sobre quem é dono da narrativa. As cores
+                    vêm das tintas naturais (urucum, jenipapo, argila e palha), em referência ao
+                    Brasil amazônico e caboclo de onde eu venho.
+                  </p>
+                </div>
+              </article>
+            )}
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</Base>
+
+<style is:global>
+  .ficha-portfolio .note {
+    margin: 1rem 0 0;
+    padding-left: 0.75rem;
+    border-left: 3px solid var(--urucum);
+    font-size: 0.97rem;
+    color: var(--texto-suave);
+  }
+  .ficha-portfolio a.link {
+    font-weight: 700;
+  }
+</style>
+
+<script>
+  // Abas com roteamento por hash (#inicio, #conceito, #procedimento, #atitude, #fontes).
+  // Sem JS, todas as seções aparecem em sequência.
+  const ids = ["inicio", "conceito", "procedimento", "atitude", "fontes"];
+  const tabs = document.querySelector<HTMLElement>("[role=tablist]")!;
+  function mostrar(rolar: boolean) {
+    let id = location.hash.slice(1);
+    if (!ids.includes(id)) id = "inicio";
+    ids.forEach((x) => {
+      document.getElementById(`p-${x}`)!.hidden = x !== id;
+      const aba = document.getElementById(`aba-${x}`)!;
+      aba.setAttribute("aria-selected", String(x === id));
+      if (x === id) tabs.scrollLeft = aba.offsetLeft - 16;
+    });
+    if (rolar) {
+      const topo = tabs.closest("nav")!;
+      window.scrollTo({ top: topo.offsetTop });
+    }
+  }
+  window.addEventListener("hashchange", () => mostrar(true));
+  mostrar(false);
+</script>

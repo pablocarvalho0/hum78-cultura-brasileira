@@ -1,0 +1,191 @@
+/*
+ * Tokens do site HUM-78 · Cultura Brasileira.
+ * Paleta das tintas naturais do Brasil indígena e amazônico:
+ *   urucum (vermelho-alaranjado, acento) · jenipapo (azul quase preto, texto e títulos)
+ *   argila/terra (fundo de seção) · palha (fundo claro).
+ * Contraste AA conferido (WCAG, texto normal >= 4,5:1):
+ *   jenipapo/palha 14,1 · jenipapo/argila 11,4 · urucum/palha 5,8 · urucum/argila 4,7
+ *   texto-suave/argila 6,1 · branco/urucum 6,6 · escuro: texto/fundo 14,9 · urucum/fundo 7,7.
+ * O tema abre SEMPRE no claro; o escuro só vem do botão (html[data-mode="dark"]).
+ */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/fraunces/full.css";
+@import "@fontsource-variable/source-sans-3/index.css";
+
+@custom-variant dark (&:is([data-mode="dark"] *));
+
+:root {
+  --palha: #f7efdd;
+  --palha-clara: #fffaf0;
+  --argila: #ecd6bb;
+  --terra: #8c4a26;
+  --urucum: #a8350f;
+  --urucum-vivo: #c84a1c;
+  --urucum-claro: #f8dccb;
+  --jenipapo: #1a2036;
+  --jenipapo-2: #2c3656;
+  --texto-suave: #514a52;
+
+  --background: var(--palha);
+  --foreground: var(--jenipapo);
+  --card: var(--palha-clara);
+  --card-foreground: var(--jenipapo);
+  --primary: var(--jenipapo);
+  --primary-foreground: var(--palha);
+  --secondary: var(--argila);
+  --secondary-foreground: var(--jenipapo);
+  --accent: var(--urucum);
+  --accent-foreground: #ffffff;
+  --muted: var(--argila);
+  --muted-foreground: var(--texto-suave);
+  --destructive: #a8200f;
+  --border: #d8c3a5;
+  --input: #d8c3a5;
+  --ring: var(--urucum);
+  /* cor das linhas dos grafismos */
+  --grafismo: var(--urucum-vivo);
+  --grafismo-2: var(--jenipapo);
+
+  --radius: 0.875rem;
+  color-scheme: light;
+}
+
+[data-mode="dark"] {
+  --palha: #131726;
+  --palha-clara: #1c2236;
+  --argila: #2a2430;
+  --terra: #d9a27c;
+  --urucum: #f39167;
+  --urucum-vivo: #f39167;
+  --urucum-claro: #3a2620;
+  --jenipapo: #f3ead8;
+  --jenipapo-2: #d7cdb9;
+  --texto-suave: #c9bfae;
+  --primary-foreground: #131726;
+  --accent-foreground: #131726;
+  --border: #3a3a4a;
+  --input: #3a3a4a;
+  --grafismo-2: #c9bfae;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-palha: var(--palha);
+  --color-palha-clara: var(--palha-clara);
+  --color-argila: var(--argila);
+  --color-terra: var(--terra);
+  --color-urucum: var(--urucum);
+  --color-urucum-vivo: var(--urucum-vivo);
+  --color-urucum-claro: var(--urucum-claro);
+  --color-jenipapo: var(--jenipapo);
+  --color-jenipapo-2: var(--jenipapo-2);
+  --color-texto-suave: var(--texto-suave);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: "Source Sans 3 Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces Variable", Georgia, ui-serif, serif;
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 10px);
+
+  --shadow-cartao: 0 1px 2px rgb(26 32 54 / 0.06), 0 10px 28px -12px rgb(26 32 54 / 0.28);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-size: 1.0625rem; /* 17px */
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-jenipapo;
+    font-variation-settings:
+      "SOFT" 60,
+      "WONK" 1;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  a {
+    text-underline-offset: 3px;
+  }
+  :focus-visible {
+    outline: 3px solid var(--urucum);
+    outline-offset: 2px;
+  }
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Texto corrido dos trabalhos (ficha e portfólio) */
+  .prosa p {
+    margin: 0 0 0.8em;
+  }
+  .prosa p:last-child {
+    margin-bottom: 0;
+  }
+  .prosa ul {
+    margin: 0.2em 0 0.8em;
+    padding-left: 1.2em;
+    list-style: disc;
+  }
+  .prosa li {
+    margin: 0.3em 0;
+  }
+  .prosa li::marker {
+    color: var(--urucum);
+  }
+  .prosa a {
+    @apply font-semibold text-urucum underline;
+  }
+  .prosa blockquote {
+    margin: 0.4em 0 1em;
+    padding: 1rem 1.1rem;
+    border-left: 4px solid var(--urucum);
+    background: var(--palha);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  }
+}

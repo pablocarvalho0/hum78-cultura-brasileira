@@ -1,0 +1,36 @@
+---
+import Grafismo from "@/components/Grafismo.astro";
+import { site } from "@/data/schema";
+const { disciplina, aluno } = site;
+---
+
+<section class="relative overflow-hidden" aria-labelledby="hero-titulo">
+  <div class="mx-auto max-w-6xl px-4 pt-8 pb-6 sm:px-6 sm:pt-14">
+    <p class="mb-3 text-[0.95rem] font-semibold tracking-wide text-urucum uppercase">
+      {disciplina.instituicao} · {disciplina.semestre}
+    </p>
+    <h1 id="hero-titulo" class="max-w-[14ch] text-[clamp(2.6rem,10vw,5.6rem)] font-black">
+      <span class="block text-[0.42em] font-bold tracking-wide text-urucum">
+        {disciplina.codigo}
+      </span>
+      {disciplina.nome}
+    </h1>
+    <p class="mt-5 max-w-[60ch] text-lg text-jenipapo-2 sm:text-xl" set:html={site.abertura} />
+    <dl class="mt-6 grid gap-x-8 gap-y-3 text-[1.0625rem] sm:grid-cols-3">
+      <div>
+        <dt class="text-sm font-semibold text-texto-suave">Aluno</dt>
+        <dd class="font-semibold">{aluno.nome}</dd>
+        <dd class="text-texto-suave">{aluno.curso}</dd>
+      </div>
+      <div>
+        <dt class="text-sm font-semibold text-texto-suave">Professora</dt>
+        <dd class="font-semibold">{disciplina.professora}</dd>
+      </div>
+      <div>
+        <dt class="text-sm font-semibold text-texto-suave">Semestre</dt>
+        <dd class="font-semibold">{disciplina.semestre}</dd>
+      </div>
+    </dl>
+  </div>
+  <Grafismo tipo="rio" class="h-10 sm:h-12" />
+</section>

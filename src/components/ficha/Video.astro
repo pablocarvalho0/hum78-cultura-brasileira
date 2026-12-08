@@ -1,0 +1,68 @@
+---
+/** Vídeo com poster e botão de play; o <video> só carrega quando a pessoa toca. */
+import { Image, getImage } from "astro:assets";
+import { Play } from "lucide-react";
+import { imagemFicha } from "@/lib/imagens";
+import { withBase } from "@/lib/utils";
+
+interface Props {
+  poster: string;
+  src: string;
+  duracao: string;
+  rotulo: string;
+  eyebrow: string;
+  titulo: string;
+  texto: string;
+  id: string;
+}
+const { poster, src, duracao, rotulo, eyebrow, titulo, texto, id } = Astro.props;
+const img = imagemFicha(poster);
+const posterUrl = (await getImage({ src: img, width: Math.min(img.width, 720), format: "webp" }))
+  .src;
+---
+
+<section
+  class="my-5 grid items-center gap-5 rounded-2xl bg-jenipapo p-4 text-palha sm:grid-cols-[minmax(0,300px)_1fr] sm:p-6"
+  aria-labelledby={id}
+  data-reveal
+>
+  <div class="relative mx-auto w-full max-w-[300px] overflow-hidden rounded-xl bg-black" data-video>
+    <button type="button" class="group relative block w-full" aria-label={rotulo}>
+      <Image
+        src={img}
+        alt=""
+        widths={[300, 600]}
+        sizes="300px"
+        class="aspect-[9/16] w-full object-cover opacity-90 transition-opacity group-hover:opacity-100"
+      />
+      <span class="absolute inset-0 grid place-items-center" aria-hidden="true">
+        <span class="grid size-16 place-items-center rounded-full bg-urucum-vivo text-white shadow-lg transition-transform group-hover:scale-105">
+          <Play className="ml-1 size-8 fill-current" />
+        </span>
+      </span>
+      <span class="absolute right-2 bottom-2 rounded-md bg-black/75 px-2 py-0.5 text-sm font-semibold text-white">
+        {duracao}
+      </span>
+    </button>
+    <!-- Registros musicais sem fala: não há legenda a oferecer. -->
+    {/* eslint-disable-next-line astro/jsx-a11y/media-has-caption */}
+    <video
+      hidden
+      controls
+      playsinline
+      preload="none"
+      poster={posterUrl}
+      src={withBase(`ficha/${src}`)}
+      class="aspect-[9/16] w-full bg-black object-contain"
+    ></video>
+  </div>
+  <div>
+    <p class="mb-1 text-sm font-bold tracking-wide text-[#f39167] uppercase dark:text-[#a8350f]">
+      {eyebrow}
+    </p>
+    <h3 id={id} class="mb-2 text-2xl text-palha sm:text-3xl">
+      {titulo}
+    </h3>
+    <p class="text-palha/90" set:html={texto} />
+  </div>
+</section>

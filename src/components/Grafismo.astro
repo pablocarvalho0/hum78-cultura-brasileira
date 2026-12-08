@@ -1,0 +1,80 @@
+---
+/**
+ * Grafismos ORIGINAIS deste site, desenhados à mão em SVG a partir de formas geométricas genéricas:
+ *  - rio:      linhas de rio em zigue-zague, paralelas e defasadas;
+ *  - losangos: losangos encadeados por um fio, com um losango menor dentro;
+ *  - tranca:   faixa trançada, dois zigue-zagues que se cruzam como fibra de cestaria.
+ * Não copiam o grafismo de nenhum povo (ver a nota em Portfólio → Fontes e IA).
+ * Com data-draw, as linhas "se desenham" ao entrar na tela (Base.astro; desligado com
+ * prefers-reduced-motion). Sem JS, aparecem prontas.
+ */
+import type { Grafismo } from "@/data/schema";
+
+interface Props {
+  tipo: Grafismo;
+  class?: string;
+  /** Largura lógica do desenho (unidades do viewBox). */
+  largura?: number;
+  desenhar?: boolean;
+}
+
+const { tipo, class: classe = "", largura = 1200, desenhar = true } = Astro.props;
+const A = 48; // altura do viewBox
+const W = largura;
+
+function zigue(y: number, amp: number, passo: number, fase = 0) {
+  const pts: string[] = [];
+  for (let x = -passo + fase, i = 0; x <= W + passo; x += passo, i++) {
+    pts.push(`${x},${i % 2 === 0 ? y - amp : y + amp}`);
+  }
+  return `M${pts.join(" L")}`;
+}
+
+const caminhos: { d: string; cor: 1 | 2; largura: number }[] = [];
+
+if (tipo === "rio") {
+  caminhos.push({ d: zigue(12, 6, 18), cor: 2, largura: 2 });
+  caminhos.push({ d: zigue(24, 8, 18, 9), cor: 1, largura: 3 });
+  caminhos.push({ d: zigue(36, 6, 18), cor: 2, largura: 2 });
+} else if (tipo === "losangos") {
+  const p = 48;
+  caminhos.push({ d: `M0,${A / 2} L${W},${A / 2}`, cor: 2, largura: 1.5 });
+  let grande = "";
+  let pequeno = "";
+  for (let x = p / 2; x < W; x += p) {
+    grande += `M${x - 20},24 L${x},6 L${x + 20},24 L${x},42 Z `;
+    pequeno += `M${x - 7},24 L${x},17 L${x + 7},24 L${x},31 Z `;
+  }
+  caminhos.push({ d: grande, cor: 1, largura: 2.5 });
+  caminhos.push({ d: pequeno, cor: 2, largura: 2 });
+} else {
+  caminhos.push({ d: `M0,4 L${W},4 M0,44 L${W},44`, cor: 2, largura: 2 });
+  caminhos.push({ d: zigue(24, 14, 24), cor: 1, largura: 4 });
+  caminhos.push({ d: zigue(24, 14, 24, 24), cor: 2, largura: 2.5 });
+  let nos = "";
+  for (let x = 12; x < W; x += 24) nos += `M${x - 2.5},24 L${x},21.5 L${x + 2.5},24 L${x},26.5 Z `;
+  caminhos.push({ d: nos, cor: 1, largura: 1.5 });
+}
+---
+
+<svg
+  class:list={["grafismo block h-auto w-full", classe]}
+  viewBox={`0 0 ${W} ${A}`}
+  preserveAspectRatio="xMidYMid slice"
+  aria-hidden="true"
+  focusable="false"
+  data-draw={desenhar ? "" : undefined}
+>
+  {caminhos.map((c) => (
+    <path
+      d={c.d}
+      fill="none"
+      stroke={c.cor === 1 ? "var(--grafismo)" : "var(--grafismo-2)"}
+      stroke-width={c.largura}
+      stroke-linejoin="round"
+      stroke-linecap="round"
+      vector-effect="non-scaling-stroke"
+      pathLength="1"
+    />
+  ))}
+</svg>

@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "titulo": "HUM-78 · Cultura Brasileira · Pablo Carvalho",
+    "descricao": "Trabalhos de HUM-78 Cultura Brasileira (ITA, 2026/2): ficha da Sala de Música do DepCult, P2 sobre Curitiba e o portfólio do exame.",
+    "idioma": "pt-BR"
+  },
+  "disciplina": {
+    "codigo": "HUM-78",
+    "nome": "Cultura Brasileira",
+    "instituicao": "ITA",
+    "semestre": "2026/2",
+    "professora": "Profa. Zuleika Stefania Sabino Roque"
+  },
+  "aluno": {
+    "nome": "Pablo Carvalho do Nascimento dos Santos",
+    "curso": "Engenharia de Computação, T27"
+  },
+  "abertura": "Saí de um conceito, <i>espaço × lugar</i>, apliquei esse conceito em dois inventários (um lugar meu no ITA e uma cidade que visitei) e entendi que cultura é território de disputa, de <i>Raízes do Brasil</i> ao 6×1.",
+  "trabalhos": [
+    {
+      "n": 1,
+      "tipo": "Ficha de bem cultural · Lugares",
+      "formato": "Em dupla com Gustavo Mônaco",
+      "titulo": "Sala de Piano e Sala de Música do DepCult",
+      "frase": "Os 17 campos da ficha de Lugares sobre as duas salas de música do H8, mantidas pelo Departamento Cultural.",
+      "href": "sala-de-musica/",
+      "grafismo": "losangos"
+    },
+    {
+      "n": 2,
+      "tipo": "P2 · Inventário Participativo",
+      "formato": "Individual",
+      "titulo": "Curitiba pelo que eu vivi",
+      "frase": "Inventário Participativo da viagem a Curitiba (31/10 a 02/11/2026), com a Ficha do Território e fichas para a Feira do Largo da Ordem, a roda de choro e o Museu Paranaense.",
+      "href": "p2-curitiba/",
+      "grafismo": "rio"
+    },
+    {
+      "n": 3,
+      "tipo": "Exame · Portfólio do aprendizado",
+      "formato": "Individual",
+      "titulo": "O que aprendi em Cultura Brasileira",
+      "frase": "O aprendizado das 16 semanas em três eixos: conceito (saber), procedimento (fazer) e atitude (ser e conviver).",
+      "href": "portfolio/",
+      "grafismo": "tranca"
+    }
+  ],
+  "rodape": {
+    "autoria": "Pablo Carvalho do Nascimento dos Santos · Engenharia de Computação, T27 · HUM-78 Cultura Brasileira, ITA · dezembro de 2026",
+    "ia": "Usei o Claude (Anthropic) como apoio: para passar a limpo as fotos do caderno, organizar o material nos três eixos, montar e diagramar as páginas e checar datas e fatos. As experiências, as escolhas dos bens inventariados, as fotos, os vídeos e as reflexões são minhas e do Gustavo, no caso da ficha em dupla."
+  }
+}

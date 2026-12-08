@@ -1,0 +1,371 @@
+{
+  "eyebrow": "Inventário participativo · Ficha de bens culturais · Categoria Lugares",
+  "titulo": "Sala de Piano e Sala de Música do DepCult",
+  "sub": "Bloco C do H8 · ITA, São José dos Campos · Departamento Cultural",
+  "logo": {
+    "src": "logo-depcult.png",
+    "alt": "Logo do DepCult"
+  },
+  "autores": "Pablo Carvalho e Gustavo Mônaco · HUM-78 Cultura Brasileira · ITA",
+  "sobre": "Este trabalho foi feito para a disciplina HUM-78, Cultura Brasileira, do ITA. A proposta era aplicar as técnicas de fichamento vistas no curso a um lugar importante para nós, que nos representasse. Escolhemos as salas de música do DepCult, onde boa parte da vida musical do H8 acontece há mais de quarenta anos.",
+  "capa": {
+    "src": "portas.jpg",
+    "alt": "As portas da Sala de Música e da Sala de Piano, lado a lado sob a marquise do bloco.",
+    "legenda": "As portas da Sala de Música e da Sala de Piano, lado a lado sob a marquise do bloco."
+  },
+  "teclas": [
+    {
+      "href": "f-nome",
+      "titulo": "LUG-01 · Nome",
+      "n": "1"
+    },
+    {
+      "href": "f-imagem",
+      "titulo": "LUG-02 · Imagem",
+      "n": "2"
+    },
+    {
+      "href": "f-mais_imagens",
+      "titulo": "LUG-03 · Mais imagens",
+      "n": "3"
+    },
+    {
+      "href": "f-o_que_e",
+      "titulo": "LUG-04 · O que é",
+      "n": "4"
+    },
+    {
+      "href": "f-onde_esta",
+      "titulo": "LUG-05 · Onde está",
+      "n": "5"
+    },
+    {
+      "href": "f-periodos",
+      "titulo": "LUG-06 · Períodos importantes",
+      "n": "6"
+    },
+    {
+      "href": "f-historia",
+      "titulo": "LUG-07 · História",
+      "n": "7"
+    },
+    {
+      "href": "f-significados",
+      "titulo": "LUG-08 · Significados",
+      "n": "8"
+    },
+    {
+      "href": "f-pessoas",
+      "titulo": "LUG-09 · Pessoas envolvidas",
+      "n": "9"
+    },
+    {
+      "href": "f-vestigios",
+      "titulo": "LUG-10 · Vestígios",
+      "n": "10"
+    },
+    {
+      "href": "f-materiais",
+      "titulo": "LUG-11 · Materiais",
+      "n": "11"
+    },
+    {
+      "href": "f-tecnicas",
+      "titulo": "LUG-12 · Técnicas ou modos de fazer",
+      "n": "12"
+    },
+    {
+      "href": "f-atividades",
+      "titulo": "LUG-13 · Atividades que acontecem no lugar",
+      "n": "13"
+    },
+    {
+      "href": "f-manutencao",
+      "titulo": "LUG-14 · Manutenção",
+      "n": "14"
+    },
+    {
+      "href": "f-conservacao",
+      "titulo": "LUG-15 · Conservação",
+      "n": "15"
+    },
+    {
+      "href": "f-avaliacao",
+      "titulo": "LUG-16 · Avaliação",
+      "n": "16"
+    },
+    {
+      "href": "f-recomendacoes",
+      "titulo": "LUG-17 · Recomendações",
+      "n": "17"
+    }
+  ],
+  "teclasLegenda": "Os 17 campos da ficha. Toque numa tecla para ir ao campo.",
+  "videoAbertura": {
+    "poster": "sala-piano-em-uso-poster.jpg",
+    "src": "sala-piano-em-uso.mp4",
+    "duracao": "0:20",
+    "rotulo": "Reproduzir vídeo: A Sala de Piano em uso",
+    "eyebrow": "Registro em vídeo",
+    "titulo": "A Sala de Piano em uso",
+    "texto": "Um aluno ao piano de armário, ao lado da porta da Sala de Piano do DepCult."
+  },
+  "secoes": [
+    {
+      "id": "s1",
+      "n": "01",
+      "titulo": "Identificação",
+      "campos": [
+        {
+          "id": "f-nome",
+          "codigo": "LUG-01",
+          "titulo": "Nome",
+          "html": "<p>Sala de Piano e Sala de Música do DepCult</p>",
+          "imagens": [],
+          "video": null,
+          "tipo": ""
+        },
+        {
+          "id": "f-imagem",
+          "codigo": "LUG-02",
+          "titulo": "Imagem",
+          "html": "",
+          "imagens": [
+            {
+              "src": "sala-piano.jpg",
+              "alt": "Sala de Piano: aluno ao piano de armário, ao lado da porta.",
+              "legenda": "Sala de Piano: aluno ao piano de armário, ao lado da porta.",
+              "grande": true
+            },
+            {
+              "src": "sala-musica.jpg",
+              "alt": "Sala de Música: bateria, amplificadores, pedestais e armário de material.",
+              "legenda": "Sala de Música: bateria, amplificadores, pedestais e armário de material.",
+              "grande": true
+            }
+          ],
+          "video": null,
+          "tipo": ""
+        },
+        {
+          "id": "f-mais_imagens",
+          "codigo": "LUG-03",
+          "titulo": "Mais imagens",
+          "html": "",
+          "imagens": [
+            {
+              "src": "piano.jpg",
+              "alt": "O piano acústico de armário.",
+              "legenda": "O piano acústico de armário.",
+              "grande": false
+            },
+            {
+              "src": "partitura-cova-dela.jpg",
+              "alt": "Partitura emoldurada na parede: “A cova dela”, de Profeta Acyr.",
+              "legenda": "Partitura emoldurada na parede: “A cova dela”, de Profeta Acyr.",
+              "grande": false
+            },
+            {
+              "src": "parede-cartazes.jpg",
+              "alt": "Placa de agradecimento ao professor Edivan do Nascimento Santos (Ivan Reis) e cartazes do Encontro Musical, entre eles o de 2010 e o da 30ª edição.",
+              "legenda": "Placa de agradecimento ao professor Edivan do Nascimento Santos (Ivan Reis) e cartazes do Encontro Musical, entre eles o de 2010 e o da 30ª edição.",
+              "grande": false
+            },
+            {
+              "src": "quadro-figuras.jpg",
+              "alt": "Quadro com a árvore das figuras rítmicas, usado nas aulas.",
+              "legenda": "Quadro com a árvore das figuras rítmicas, usado nas aulas.",
+              "grande": false
+            }
+          ],
+          "video": null,
+          "tipo": ""
+        },
+        {
+          "id": "f-o_que_e",
+          "codigo": "LUG-04",
+          "titulo": "O que é",
+          "html": "<p>Sala de Música e a Sala de Piano são duas salas vizinhas no Bloco C do H8, ambas são administradas pelo Departamento Cultural do ITA. A primeira contém violões, guitarras, teclados, um violino, uma bateria, amplificadores e armários com material musical diverso e eletrônico; a segunda contém um piano acústico de armário e também um armário com material de música. Ambas são usadas regularmente para aulas de música com professores de São José, com aulas marcadas por intermédio da DepCult e alunos do ITA e da Vila Militar.</p>",
+          "imagens": [],
+          "video": null,
+          "tipo": ""
+        },
+        {
+          "id": "f-onde_esta",
+          "codigo": "LUG-05",
+          "titulo": "Onde está",
+          "html": "<p>As duas salas ficam lado a lado no Bloco C do H8, ao lado da administração do ITA.</p>",
+          "imagens": [
+            {
+              "src": "portas.jpg",
+              "alt": "As portas da Sala de Música e da Sala de Piano, lado a lado sob a marquise do bloco.",
+              "legenda": "As portas da Sala de Música e da Sala de Piano, lado a lado sob a marquise do bloco.",
+              "grande": true
+            }
+          ],
+          "video": null,
+          "tipo": ""
+        },
+        {
+          "id": "f-periodos",
+          "codigo": "LUG-06",
+          "titulo": "Períodos importantes",
+          "html": "<ul><li><b>06/11/1984</b>: o O Iteano nº 01 noticia a criação da sala de música do H8, no lugar da antiga sala de xadrez, com um piano doado pelo ITA.</li><li><b>Há cerca de 30 anos</b>: começa o Encontro Musical anual da DepCult. A parede guarda cartazes da edição de 2010 e da 30ª edição.</li><li><b>2022</b>: o professor Ivan Reis passa a coordenar boa parte do curso de música com o DepCult.</li><li><b>2025</b>: a sala ganha ar-condicionado.</li><li><b>Outubro de 2026</b>: as salas recebem os ensaios da Thanatofest.</li></ul>",
+          "imagens": [],
+          "video": null,
+          "tipo": "tempo"
+        },
+        {
+          "id": "f-historia",
+          "codigo": "LUG-07",
+          "titulo": "História",
+          "html": "<p>Segundo noticiado no jornal O Iteano no dia 6 de Novembro de 1984:</p><blockquote><p>“O H8 ganhou uma sala que será de grande utilidade nos momentos de relax mental: uma sala de música. Idealizada pelo Libânio (presidente do CASD), a sala instalada no lugar da antiga sala de xadrez teve um grande impulso em sua criação dado pelo ITA, que de imediato doou um piano.</p><p>O futuro desta Sala de Música é muito promissor. Como pretensões iniciais podemos destacar:</p><ul><li><b>instalar um isolamento acústico na sala</b> (ainda que provisório).</li><li><b>instalar uma boa bateria</b> (o único problema é que ainda não encontramos alguém apto a tocá-la).</li><li><b>organizar um arquivo de partituras</b>, para acervo livre a todos os músicos.</li><li><b>formar um conjunto de iteanos</b> digno de animar as festas da TOKITA.</li><li><b>tomar emprestado alguns aparelhos</b> (tais como amplificador) da RUSD.</li><li><b>trazer professores de piano</b>, violão, etc. Para ministrar aulas a eventuais interessados.</li><li><b>elaborar um sistema de \"cadastramento\"</b> dos discos que os habitantes do H8 tenham em seu apartamentos para que todos os iteanos tenham acesso a esta.</li></ul><p>Em pouco tempo, será passado um questionário por todos os apartamentos, buscando conhecer todos aqueles que tenham interesse e estejam dispostos a colaborar.</p><p>Interessados falar com: Moreno (233), Bontempo (312), Winston (306), Guasti (110) ou Pimenta (110).</p><p><b>PARTICIPE!!!”</b></p></blockquote><p>Boa parte dessas pretensões se cumpriu: a sala ganhou uma cobertura acústica, ainda que limitada, uma bateria, um arquivo de partituras e vários amplificadores, e passou a receber professores externos de diversos instrumentos. Em 2025, ganhou também um ar-condicionado.</p>",
+          "imagens": [
+            {
+              "src": "iteano-1984-capa.jpg",
+              "alt": "O Iteano, nº 01, ano I, São José dos Campos, 06/11/84: capa.",
+              "legenda": "O Iteano, nº 01, ano I, São José dos Campos, 06/11/84: capa.",
+              "grande": false
+            },
+            {
+              "src": "iteano-1984-nota.jpg",
+              "alt": "O Iteano, 06/11/84: a nota que anuncia a nova sala de música do H8.",
+              "legenda": "O Iteano, 06/11/84: a nota que anuncia a nova sala de música do H8.",
+              "grande": false
+            }
+          ],
+          "video": null,
+          "tipo": "historia"
+        },
+        {
+          "id": "f-significados",
+          "codigo": "LUG-08",
+          "titulo": "Significados",
+          "html": "<p>A Sala de Piano tem na parede a partitura emoldurada de “A Cova Dela”, do Profeta Acyr. É a canção que todo iteano aprende como bixo, no trote, cantada na romaria ao túmulo do Profeta sob lençóis do H8 e à luz de velas, sobre a melodia de “Se essa rua fosse minha”.</p><p>Assim, a sala guarda o maior patrimônio imaterial do ITA dentro de um espaço material mantido pelo DepCult, a iniciativa de alunos que cuida dos eventos e da memória da cultura iteana. Para a comunidade, as duas salas são lugar de aula, de ensaio e de preparação para os eventos que mantêm essa tradição viva.</p>",
+          "imagens": [],
+          "video": {
+            "poster": "cova-dela-duo-poster.jpg",
+            "src": "cova-dela-duo.mp4",
+            "duracao": "1:07",
+            "rotulo": "Reproduzir vídeo: A Cova Dela, em duo",
+            "eyebrow": "Registro em vídeo",
+            "titulo": "A Cova Dela, em duo",
+            "texto": "Versão estilizada e reharmonizada, gravada na Sala de Piano: PG (T27) no piano e Grilo (T28) no saxofone."
+          },
+          "tipo": ""
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "n": "02",
+      "titulo": "Descrição",
+      "campos": [
+        {
+          "id": "f-pessoas",
+          "codigo": "LUG-09",
+          "titulo": "Pessoas envolvidas",
+          "html": "<p>Na origem da sala, em 1984, estão o Libânio, então presidente do CASD, que idealizou o espaço, e os alunos que assinaram o chamado do O Iteano: Moreno, Bontempo, Winston, Guasti e Pimenta.</p><p>Hoje, quem cuida das salas é o Departamento Cultural (DepCult). Tradicionalmente, um aluno do segundo ano ocupa o cargo de Diretor de Patrimônio e, junto com os bixos da diretoria e a presidência (alunos do segundo ou terceiro ano), cuida da reforma e da preservação das duas salas. Atualmente, essa função está com o Diretor Financeiro, Toyota, da T29.</p><p>Desde 2022, o professor Ivan Reis (Edivan do Nascimento Santos) coordena boa parte do curso de música em parceria com o DepCult. Uma placa na parede agradece seu apoio com revestimento acústico, amplificadores e manutenção preventiva dos instrumentos.</p>",
+          "imagens": [],
+          "video": null,
+          "tipo": ""
+        },
+        {
+          "id": "f-vestigios",
+          "codigo": "LUG-10",
+          "titulo": "Vestígios",
+          "html": "<p>A Sala de Música foi instalada em 1984 no lugar da antiga sala de xadrez do H8. Nas paredes, a placa de agradecimento e os cartazes de edições antigas do Encontro Musical, como a de 2010, registram as fases de uso das salas.</p>",
+          "imagens": [],
+          "video": null,
+          "tipo": ""
+        },
+        {
+          "id": "f-materiais",
+          "codigo": "LUG-11",
+          "titulo": "Materiais",
+          "html": "<p>As salas têm paredes pintadas (vermelha na Sala de Piano, brancas e bege na Sala de Música), piso de carpete cinza e forro de placas. O mobiliário inclui cadeiras estofadas, armários e estantes, quadros brancos e ventiladores de parede.</p><p>Os elementos que dão identidade ao lugar são o piano acústico de armário, de madeira envernizada, e o acervo de instrumentos da Sala de Música: violões, guitarras, teclados, violino, bateria e amplificadores. As portas são decoradas com notas musicais e, na Sala de Piano, com teclas de piano.</p>",
+          "imagens": [],
+          "video": null,
+          "tipo": ""
+        },
+        {
+          "id": "f-tecnicas",
+          "codigo": "LUG-12",
+          "titulo": "Técnicas ou modos de fazer",
+          "html": "<p>A Sala de Música não foi construída para esse fim: em 1984, alunos adaptaram a antiga sala de xadrez do H8. As mudanças seguintes seguiram a mesma lógica de adaptação: a instalação de uma cobertura acústica limitada, a decoração das portas e, em 2025, a instalação do ar-condicionado.</p>",
+          "imagens": [],
+          "video": null,
+          "tipo": ""
+        },
+        {
+          "id": "f-atividades",
+          "codigo": "LUG-13",
+          "titulo": "Atividades que acontecem no lugar",
+          "html": "<p>As salas recebem aulas regulares de piano, violão, guitarra, violino, bateria e instrumentos de sopro, com professores externos de São José dos Campos. As aulas são marcadas pelo DepCult e atendem alunos do ITA e da Vila Militar.</p><p>Também são o lugar de ensaio de bandas formadas por iteanos de todas as turmas, formados ou não, sobretudo antes dos grandes eventos de música da comunidade: o Encontro Musical (EM), o maior deles; a Serenata dos bixos, na Comissão de Recepção; a Thanatofest; e os churrascos de turma, como o recente Churrasco dos Infinitos Dias da T30.</p>",
+          "imagens": [],
+          "video": {
+            "poster": "aula-bateria-poster.jpg",
+            "src": "aula-bateria.mp4",
+            "duracao": "0:42",
+            "rotulo": "Reproduzir vídeo: Aula de bateria",
+            "eyebrow": "Registro em vídeo",
+            "titulo": "Aula de bateria",
+            "texto": "Aula de bateria na Sala de Música: PG (T27) tocando “Nightrain”, do Guns N’ Roses."
+          },
+          "tipo": ""
+        },
+        {
+          "id": "f-manutencao",
+          "codigo": "LUG-14",
+          "titulo": "Manutenção",
+          "html": "<p>A responsabilidade é do DepCult, por meio do Diretor de Patrimônio (função hoje exercida pelo Diretor Financeiro), com apoio dos bixos da diretoria e da presidência. O professor Ivan Reis contribuiu com investimentos em revestimento acústico, amplificadores e manutenção preventiva dos instrumentos.</p><p>O uso é organizado por um grupo de WhatsApp da Sala de Música, divulgado por QR code nas portas. Lá saem as instruções de uso, a disponibilidade de instrumentos e as novas senhas das fechaduras eletrônicas das salas.</p>",
+          "imagens": [],
+          "video": null,
+          "tipo": ""
+        },
+        {
+          "id": "f-conservacao",
+          "codigo": "LUG-15",
+          "titulo": "Conservação",
+          "html": "<p>As salas estão em uso e funcionando: os instrumentos estão montados, há ar-condicionado desde 2025 e o acesso é controlado por fechadura com senha. Há sinais de desgaste, como marcas na madeira do piano, principalmente na base, e o isolamento acústico segue limitado.</p>",
+          "imagens": [],
+          "video": null,
+          "tipo": ""
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "n": "03",
+      "titulo": "Avaliação",
+      "campos": [
+        {
+          "id": "f-avaliacao",
+          "codigo": "LUG-16",
+          "titulo": "Avaliação",
+          "html": "<p>O que mantém as salas como referência é o uso contínuo: aulas semanais, ensaios de bandas de várias gerações e o Encontro Musical, que acontece há cerca de 30 anos. Pesam também o vínculo com a tradição iteana, como “A Cova Dela” na parede, e o fato de a gestão ser dos próprios alunos.</p><p>Os riscos vêm da mesma gestão estudantil: a cada troca de turma, o conhecimento sobre o lugar pode se perder, e hoje o cargo de Diretor de Patrimônio já está acumulado pelo Diretor Financeiro. Somam-se o desgaste dos instrumentos e do piano, o isolamento acústico limitado e uma memória pouco documentada, cuja origem só foi encontrada num jornal de 1984.</p>",
+          "imagens": [],
+          "video": null,
+          "tipo": ""
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "n": "04",
+      "titulo": "Recomendações",
+      "campos": [
+        {
+          "id": "f-recomendacoes",
+          "codigo": "LUG-17",
+          "titulo": "Recomendações",
+          "html": "<ul><li>Ter um Diretor de Patrimônio dedicado e um documento de passagem de cargo entre gestões.</li><li>Criar uma rotina de manutenção, com afinação periódica do piano e revisão dos instrumentos.</li><li>Melhorar o isolamento acústico.</li><li>Digitalizar e guardar o acervo: o arquivo de partituras, os cartazes do Encontro Musical e o O Iteano de 1984.</li><li>Manter esta ficha atualizada a cada gestão do DepCult.</li></ul>",
+          "imagens": [],
+          "video": null,
+          "tipo": ""
+        }
+      ]
+    }
+  ],
+  "rodape": "Ficha elaborada por Pablo Carvalho e Gustavo Mônaco para a disciplina HUM-78, Cultura Brasileira, do ITA, a partir do modelo “Fichas dos Bens Culturais por Categorias”, categoria Lugares. Fontes: O Iteano nº 01 (06/11/1984), fotos e vídeo das salas, levantamento do grupo."
+}

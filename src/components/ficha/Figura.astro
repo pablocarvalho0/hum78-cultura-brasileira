@@ -1,0 +1,54 @@
+---
+/** Foto da ficha com botão de ampliar (abre o <dialog> do Zoom.astro). */
+import { Image, getImage } from "astro:assets";
+import { Expand } from "lucide-react";
+import { imagemFicha } from "@/lib/imagens";
+
+interface Props {
+  src: string;
+  alt: string;
+  legenda?: string;
+  grande?: boolean;
+  class?: string;
+  eager?: boolean;
+}
+const { src, alt, legenda, grande = false, class: classe = "", eager = false } = Astro.props;
+const img = imagemFicha(src);
+const ampliada = await getImage({ src: img, width: Math.min(img.width, 1600), format: "webp" });
+---
+
+<figure class:list={["m-0", classe]}>
+  <button
+    type="button"
+    class="group relative block w-full cursor-zoom-in overflow-hidden rounded-xl border border-border bg-argila"
+    data-zoom={ampliada.src}
+    data-zoom-alt={alt}
+    data-zoom-legenda={legenda ?? ""}
+    aria-label={`Ampliar imagem: ${alt}`}
+  >
+    <Image
+      src={img}
+      alt={alt}
+      widths={grande ? [480, 800, 1200, 1600] : [360, 600, 900]}
+      sizes={
+        grande
+          ? "(min-width: 1024px) 760px, 100vw"
+          : "(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
+      }
+      class:list={[
+        "w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]",
+        grande ? "max-h-[70vh]" : "aspect-[4/3]",
+      ]}
+      loading={eager ? "eager" : "lazy"}
+    />
+    <span
+      class="absolute right-2 bottom-2 grid size-11 place-items-center rounded-full bg-jenipapo/85 text-palha"
+      aria-hidden="true"
+    >
+      <Expand className="size-5" />
+    </span>
+  </button>
+  {legenda && (
+    <figcaption class="mt-2 text-[0.95rem] leading-snug text-texto-suave">{legenda}</figcaption>
+  )}
+</figure>

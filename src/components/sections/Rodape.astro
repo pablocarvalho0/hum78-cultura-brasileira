@@ -1,0 +1,24 @@
+---
+import Grafismo from "@/components/Grafismo.astro";
+import { site } from "@/data/schema";
+---
+
+<footer
+  class="mt-16 bg-jenipapo text-palha [--grafismo-2:var(--palha)]"
+  aria-labelledby="rodape-titulo"
+>
+  <Grafismo tipo="tranca" class="h-6 opacity-90" desenhar={false} />
+  <div class="mx-auto grid max-w-6xl gap-6 px-4 py-10 sm:px-6 md:grid-cols-[1fr_1.3fr]">
+    <div>
+      <h2 id="rodape-titulo" class="mb-2 font-display text-xl text-palha">
+        Autoria
+      </h2>
+      <p class="text-[0.95rem] text-palha/90">{site.rodape.autoria}</p>
+      <p class="mt-2 text-[0.95rem] text-palha/90">{site.disciplina.professora}</p>
+    </div>
+    <div>
+      <h2 class="mb-2 font-display text-xl text-palha">Uso de inteligência artificial</h2>
+      <p class="text-[0.95rem] text-palha/90">{site.rodape.ia}</p>
+    </div>
+  </div>
+</footer>

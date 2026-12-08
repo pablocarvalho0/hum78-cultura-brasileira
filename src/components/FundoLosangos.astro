@@ -1,0 +1,31 @@
+---
+/** Trama de losangos (original) para o fundo dos cartões. Puramente decorativa. */
+interface Props {
+  id: string;
+  class?: string;
+}
+const { id, class: classe = "" } = Astro.props;
+---
+
+<svg
+  class:list={["pointer-events-none absolute inset-0 h-full w-full", classe]}
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <pattern id={id} width="36" height="24" patternUnits="userSpaceOnUse">
+      <path
+        d="M0 12 L9 6 L18 12 L9 18 Z M18 12 L27 6 L36 12 L27 18 Z"
+        fill="none"
+        stroke="var(--grafismo)"
+        stroke-width="1.2"
+      ></path>
+      <path
+        d="M9 0 L18 6 M27 0 L18 6 M9 24 L18 18 M27 24 L18 18"
+        stroke="var(--grafismo-2)"
+        stroke-width="1"
+      ></path>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill={`url(#${id})`}></rect>
+</svg>

@@ -1,0 +1,50 @@
+# HUM-78 Cultura Brasileira: regras do projeto
+
+Site único da disciplina HUM-78 Cultura Brasileira (ITA, 2026/2, profa. Zuleika Stefania Sabino
+Roque), de Pablo Carvalho do Nascimento dos Santos (Engenharia de Computação, T27). A home é um hub
+que leva, nesta ordem, à ficha de bem cultural (`/sala-de-musica`), à P2 (`/p2-curitiba`) e ao
+portfólio do exame (`/portfolio`). Publicado em https://pablocarvalho0.github.io/hum78-cultura-brasileira/.
+
+## Regras de conteúdo (não quebrar)
+
+- **Os trabalhos não se reescrevem.** Todo texto, foto, vídeo, legenda, autoria e fonte dos três
+  artefatos originais é preservado. Não inventar fatos, datas, nomes nem reflexões. Só títulos de
+  navegação podem ser reescritos.
+- A ficha e o portfólio vêm de `src/data/ficha.json` e `src/data/portfolio.json`, gerados por
+  `scripts/extrai-fontes.py` a partir do HTML original em `source/` (fora do git). Corrigir conteúdo
+  no artefato original e reextrair, não editar o JSON à mão.
+- A P2 (`public/p2-curitiba/`) é o original quase intacto. Mudanças permitidas e já feitas: o link
+  "← Voltar ao HUM-78", a chave do tema (`hum78-mode`, compartilhada com o site).
+- A ficha é em dupla com Gustavo Mônaco: manter a autoria dos dois.
+- Rodapé de todas as páginas: autoria e uso de IA declarado, copiados do portfólio (`site.json`).
+- **Grafismos só originais** (`Grafismo.astro`, `FundoLosangos.astro`). Nunca copiar grafismo de
+  povo específico (Kusiwa wajãpi, Kene huni kuin, marajoara etc.): é patrimônio desses povos, e o
+  Kusiwa é registrado pelo IPHAN. A nota fica em Portfólio → Fontes e IA.
+
+## Arquitetura (mesmo molde do site do RondonITA)
+
+- Astro (estático) + React só em ilhas com interação (`ThemeToggle.tsx`) + TypeScript strict +
+  Tailwind CSS v4 + shadcn/ui (`src/components/ui`) + Motion + Lucide + Fontsource
+  (Fraunces na display, Source Sans 3 no texto). Sem Google Fonts no site Astro.
+- `src/data/site.json` (validado por `src/data/schema.ts`) → `src/components/sections` →
+  `src/pages`. Tokens só em `src/styles/theme.css` (urucum, jenipapo, argila, palha; contraste AA
+  anotado no topo do arquivo).
+- `base` = `/hum78-cultura-brasileira/` (ou `BASE_PATH`). Links internos com `withBase()`.
+- Abas com roteamento por hash na ficha (`#s1`..`#s4`, ou o campo `#f-...`) e no portfólio
+  (`#inicio`, `#conceito`, `#procedimento`, `#atitude`, `#fontes`). Sem JS, tudo aparece.
+
+## Regras de interface
+
+- Mobile first: 360px sem rolagem horizontal, toques ≥ 44px, vídeos com `playsinline`.
+- Tema: abre SEMPRE no claro, sem seguir o sistema. Escuro só pelo botão (ícone + "Escuro"/"Claro"),
+  salvo em `localStorage["hum78-mode"]` (vale também na P2).
+- Navegação horizontal: a home é o resumo; o resto em páginas e abas.
+- Vídeos < 50 MB cada (o deploy falha se passar). Se precisar: `ffmpeg -i in.mp4 -c:v libx264
+-preset veryfast -crf 26 -vf scale=-2:720 -c:a aac -movflags +faststart out.mp4`.
+- Imagens da ficha via Astro Image (`src/assets/ficha`), sempre com o alt original.
+- Animações (entrada dos cartões, grafismos que se desenham) desligadas com prefers-reduced-motion.
+
+## Fluxo
+
+- Push na `main` → `.github/workflows/deploy.yml` → Pages (fonte: GitHub Actions).
+- Antes de publicar: `npm run lint && npm run format:check && npm run check && npm run build`.

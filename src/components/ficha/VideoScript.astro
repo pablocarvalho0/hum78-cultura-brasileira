@@ -1,0 +1,12 @@
+<script>
+  document.querySelectorAll<HTMLElement>("[data-video]").forEach((box) => {
+    const btn = box.querySelector("button")!;
+    const video = box.querySelector("video")!;
+    btn.addEventListener("click", () => {
+      btn.hidden = true;
+      video.hidden = false;
+      video.focus();
+      void video.play().catch(() => {});
+    });
+  });
+</script>

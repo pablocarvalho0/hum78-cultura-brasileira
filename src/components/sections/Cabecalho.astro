@@ -1,0 +1,47 @@
+---
+import ThemeToggle from "@/components/ThemeToggle";
+import { site } from "@/data/schema";
+import { withBase } from "@/lib/utils";
+
+interface Props {
+  atual: "inicio" | "sala-de-musica" | "portfolio";
+}
+const { atual } = Astro.props;
+
+const links = [
+  { id: "inicio", rotulo: "Início", href: withBase("/") },
+  { id: "sala-de-musica", rotulo: "1 · Ficha", href: withBase("sala-de-musica/") },
+  { id: "p2-curitiba", rotulo: "2 · P2", href: withBase("p2-curitiba/") },
+  { id: "portfolio", rotulo: "3 · Portfólio", href: withBase("portfolio/") },
+];
+---
+
+<header class="border-b border-border bg-palha/95 backdrop-blur supports-[backdrop-filter]:bg-palha/85">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 pt-2 sm:px-6">
+    <a
+      href={withBase("/")}
+      class="inline-flex min-h-11 items-center gap-2 font-display text-lg font-bold text-jenipapo no-underline"
+    >
+      <span class="rounded-md bg-jenipapo px-2 py-0.5 text-sm text-palha">
+        {site.disciplina.codigo}
+      </span>
+      <span class="hidden min-[400px]:inline">{site.disciplina.nome}</span>
+    </a>
+    <ThemeToggle client:load />
+  </div>
+  <nav aria-label="Páginas do site" class="mx-auto max-w-6xl px-2 sm:px-4">
+    <ul class="flex gap-1 overflow-x-auto py-1 [scrollbar-width:none]">
+      {links.map((l) => (
+        <li class="flex-none">
+          <a
+            href={l.href}
+            aria-current={l.id === atual ? "page" : undefined}
+            class="inline-flex min-h-11 items-center rounded-full px-3.5 text-[0.95rem] font-semibold text-texto-suave no-underline transition-colors hover:text-jenipapo aria-[current=page]:bg-jenipapo aria-[current=page]:text-palha"
+          >
+            {l.rotulo}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
