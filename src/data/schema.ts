@@ -17,7 +17,6 @@ export const siteSchema = z.object({
     professora: z.string(),
   }),
   aluno: z.object({ nome: z.string(), curso: z.string() }),
-  abertura: z.string(),
   trabalhos: z
     .array(
       z.object({

@@ -1,0 +1,37 @@
+---
+/** Fim de cada trabalho: diz onde a pessoa está (n de 3) e leva ao próximo ou ao início. */
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { site } from "@/data/schema";
+import { withBase } from "@/lib/utils";
+
+interface Props {
+  n: number;
+}
+const { n } = Astro.props;
+const proximo = site.trabalhos.find((t) => t.n === n + 1);
+---
+
+<nav aria-label="Continuar" class="mx-auto mt-10 grid max-w-4xl gap-3 px-4 sm:grid-cols-2 sm:px-6">
+  <a
+    href={withBase("/")}
+    class="flex min-h-16 items-center gap-3 rounded-2xl border-2 border-border bg-card px-5 font-semibold text-jenipapo no-underline hover:border-jenipapo"
+  >
+    <ArrowLeft className="size-5 flex-none" aria-hidden />
+    <span>
+      <small class="block text-sm font-normal text-texto-suave">Trabalho {n} de 3</small>
+      Voltar ao início
+    </span>
+  </a>
+  {proximo && (
+    <a
+      href={withBase(proximo.href)}
+      class="flex min-h-16 items-center justify-between gap-3 rounded-2xl bg-jenipapo px-5 py-3 font-semibold text-palha no-underline hover:bg-jenipapo-2"
+    >
+      <span>
+        <small class="block text-sm font-normal opacity-85">Próximo: trabalho {proximo.n}</small>
+        {proximo.titulo}
+      </span>
+      <ArrowRight className="size-5 flex-none" aria-hidden />
+    </a>
+  )}
+</nav>

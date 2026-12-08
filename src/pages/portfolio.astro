@@ -1,6 +1,7 @@
 ---
 import Base from "@/layouts/Base.astro";
 import Grafismo from "@/components/Grafismo.astro";
+import Proximo from "@/components/sections/Proximo.astro";
 import portfolio from "@/data/portfolio.json";
 import { withBase } from "@/lib/utils";
 
@@ -141,6 +142,7 @@ type Painel = (typeof paineis)["conceito"];
       );
     })}
   </div>
+  <Proximo n={3} />
 </Base>
 
 <style is:global>

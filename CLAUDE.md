@@ -13,8 +13,9 @@ portfólio do exame (`/portfolio`). Publicado em https://pablocarvalho0.github.i
 - A ficha e o portfólio vêm de `src/data/ficha.json` e `src/data/portfolio.json`, gerados por
   `scripts/extrai-fontes.py` a partir do HTML original em `source/` (fora do git). Corrigir conteúdo
   no artefato original e reextrair, não editar o JSON à mão.
-- A P2 (`public/p2-curitiba/`) é o original quase intacto. Mudanças permitidas e já feitas: o link
-  "← Voltar ao HUM-78", a chave do tema (`hum78-mode`, compartilhada com o site).
+- A P2 (`public/p2-curitiba/`) é o original quase intacto. Mudanças permitidas e já feitas: os links
+  "← Voltar ao HUM-78" e "3 · Portfólio →", a chave do tema (`hum78-mode`, compartilhada com o
+  site) e a transição de página.
 - A ficha é em dupla com Gustavo Mônaco: manter a autoria dos dois.
 - Rodapé de todas as páginas: autoria e uso de IA declarado, copiados do portfólio (`site.json`).
 - **Grafismos só originais** (`Grafismo.astro`, `FundoLosangos.astro`). Nunca copiar grafismo de
@@ -38,7 +39,9 @@ portfólio do exame (`/portfolio`). Publicado em https://pablocarvalho0.github.i
 - Mobile first: 360px sem rolagem horizontal, toques ≥ 44px, vídeos com `playsinline`.
 - Tema: abre SEMPRE no claro, sem seguir o sistema. Escuro só pelo botão (ícone + "Escuro"/"Claro"),
   salvo em `localStorage["hum78-mode"]` (vale também na P2).
-- Navegação horizontal: a home é o resumo; o resto em páginas e abas.
+- Navegação: a home é só "Trabalho final" + os 3 trabalhos (sem textão). Topo igual em todas as
+  páginas internas: "← Voltar ao HUM-78", passos 1 · 2 · 3 e o tema. No fim de cada trabalho,
+  `Proximo.astro` leva ao seguinte ou ao início. Troca de página com `@view-transition`.
 - Vídeos < 50 MB cada (o deploy falha se passar). Se precisar: `ffmpeg -i in.mp4 -c:v libx264
 -preset veryfast -crf 26 -vf scale=-2:720 -c:a aac -movflags +faststart out.mp4`.
 - Imagens da ficha via Astro Image (`src/assets/ficha`), sempre com o alt original.

@@ -1,51 +1,43 @@
 ---
-import { ArrowRight, Users, User } from "lucide-react";
-import Grafismo from "@/components/Grafismo.astro";
+import { ArrowRight } from "lucide-react";
 import FundoLosangos from "@/components/FundoLosangos.astro";
-import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/data/schema";
-import { cn, withBase } from "@/lib/utils";
+import { withBase } from "@/lib/utils";
 ---
 
-<section class="mx-auto max-w-6xl px-4 py-10 sm:px-6" aria-labelledby="trabalhos-titulo">
-  <h2 id="trabalhos-titulo" class="mb-6 text-3xl sm:text-4xl">
-    Os três trabalhos
+<section class="mx-auto max-w-6xl px-4 py-8 sm:px-6" aria-labelledby="trabalhos-titulo">
+  <h2 id="trabalhos-titulo" class="mb-1 text-2xl sm:text-3xl">
+    São três trabalhos
   </h2>
-  <ol class="grid gap-5 lg:grid-cols-3">
+  <p class="mb-5 text-texto-suave">Toque em um deles para abrir.</p>
+  <ol class="grid gap-4 lg:grid-cols-3">
     {site.trabalhos.map((t) => (
       <li data-reveal>
-        <article class="relative flex h-full flex-col overflow-hidden rounded-2xl border-2 border-jenipapo bg-card shadow-cartao">
-          <FundoLosangos id={`trama-${t.n}`} class="opacity-[0.09]" />
-          <Grafismo tipo={t.grafismo} class="h-9 border-b border-border" />
-          <div class="relative flex flex-1 flex-col p-5 sm:p-6">
-            <div class="mb-3 flex items-start gap-3">
-              <span class="grid size-12 flex-none place-items-center rounded-full bg-urucum font-display text-2xl font-black text-accent-foreground">
-                {t.n}
+        <a
+          href={withBase(t.href)}
+          class="group relative flex h-full flex-col overflow-hidden rounded-2xl border-2 border-jenipapo bg-card p-5 text-jenipapo no-underline shadow-cartao transition-transform hover:-translate-y-0.5 sm:p-6"
+        >
+          <FundoLosangos id={`trama-${t.n}`} class="opacity-[0.07]" />
+          <span class="relative flex items-center gap-3">
+            <span class="grid size-12 flex-none place-items-center rounded-full bg-urucum font-display text-2xl font-black text-accent-foreground">
+              {t.n}
+            </span>
+            <span class="text-sm leading-tight font-bold tracking-wide text-urucum uppercase">
+              {t.tipo}
+              <span class="mt-1 block font-semibold tracking-normal text-texto-suave normal-case">
+                {t.formato}
               </span>
-              <div>
-                <p class="text-sm font-bold tracking-wide text-urucum uppercase">{t.tipo}</p>
-                <p class="mt-1 inline-flex items-center gap-1.5 text-[0.95rem] font-semibold text-texto-suave">
-                  {t.formato.startsWith("Em dupla") ? (
-                    <Users className="size-4" aria-hidden />
-                  ) : (
-                    <User className="size-4" aria-hidden />
-                  )}
-                  {t.formato}
-                </p>
-              </div>
-            </div>
-            <h3 class="mb-2 text-2xl sm:text-[1.7rem]">{t.titulo}</h3>
-            <p class="mb-6 flex-1 text-jenipapo-2">{t.frase}</p>
-            <a
-              href={withBase(t.href)}
-              class={cn(buttonVariants({ size: "lg" }), "self-start no-underline")}
-              aria-label={`Abrir: ${t.titulo}`}
-            >
-              Abrir
-              <ArrowRight className="size-5" aria-hidden />
-            </a>
-          </div>
-        </article>
+            </span>
+          </span>
+          <span class="relative mt-4 mb-2 block font-display text-2xl leading-tight font-semibold">
+            {t.titulo}
+          </span>
+          <span class="relative mb-5 block flex-1 text-jenipapo-2">{t.frase}</span>
+          <span class="relative inline-flex min-h-12 items-center gap-2 self-start rounded-xl bg-jenipapo px-6 font-semibold text-palha group-hover:bg-jenipapo-2">
+            Abrir
+            <ArrowRight className="size-5" aria-hidden />
+          </span>
+        </a>
       </li>
     ))}
   </ol>

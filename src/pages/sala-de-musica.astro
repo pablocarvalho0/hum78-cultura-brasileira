@@ -6,6 +6,7 @@ import Figura from "@/components/ficha/Figura.astro";
 import Video from "@/components/ficha/Video.astro";
 import Zoom from "@/components/ficha/Zoom.astro";
 import VideoScript from "@/components/ficha/VideoScript.astro";
+import Proximo from "@/components/sections/Proximo.astro";
 import ficha from "@/data/ficha.json";
 import { imagemFicha } from "@/lib/imagens";
 
@@ -180,6 +181,7 @@ const pretas = [1, 2, 4, 5, 6, 8, 9, 11, 12, 13, 15, 16];
       </aside>
     </div>
   </article>
+  <Proximo n={1} />
   <Zoom />
   <VideoScript />
 </Base>
