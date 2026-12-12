@@ -74,5 +74,5 @@ preservar a autoria) estão escritas em [`CLAUDE.md`](CLAUDE.md), versionado jun
 ## Licença
 
 - **Código:** MIT, ver [`LICENSE`](LICENSE).
-- **Conteúdo dos trabalhos** (textos, fotos, vídeos, a P2): CC BY-NC 4.0, com crédito aos autores,
-  ver [`LICENSE-CONTEUDO.md`](LICENSE-CONTEUDO.md).
+- **Conteúdo dos trabalhos** (textos, fotos, vídeos, a P2): todos os direitos reservados aos
+  autores, ver [`LICENSE-CONTEUDO.md`](LICENSE-CONTEUDO.md).
