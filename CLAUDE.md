@@ -17,7 +17,8 @@ portfólio do exame (`/portfolio`). Publicado em https://pablocarvalho0.github.i
 - A P2 (`public/p2-curitiba/`) é o original com o texto intacto. Mudanças feitas: os links
   "← Voltar ao HUM-78" e "3 · Portfólio →", a chave do tema (`hum78-mode`), a transição de página,
   telas que cabem inteiras na janela (zoom automático, telas densas divididas em "continuação") e o
-  seletor Antes/Depois na barra de baixo ("Depois" = identidade visual do site, `cwb-look2`).
+  seletor Antes/Depois na barra de baixo ("Depois" = identidade visual do site, `cwb-look2`). Também
+  ganhou as tags de pré-visualização de link (`og:*`, `twitter:card`) no `<head>`.
 - A ficha é em dupla com Gustavo Mônaco: manter a autoria dos dois.
 - Rodapé de todas as páginas: autoria e uso de IA declarado, copiados do portfólio (`site.json`).
 - **Grafismos só originais** (`Grafismo.astro`, `FundoLosangos.astro`). Nunca copiar grafismo de
@@ -47,6 +48,8 @@ portfólio do exame (`/portfolio`). Publicado em https://pablocarvalho0.github.i
   `Proximo.astro` leva ao seguinte ou ao início. Troca de página com `@view-transition`.
 - Vídeos < 50 MB cada (o deploy falha se passar). Se precisar: `ffmpeg -i in.mp4 -c:v libx264
 -preset veryfast -crf 26 -vf scale=-2:720 -c:a aac -movflags +faststart out.mp4`.
+- Pré-visualização de link: `public/og.png` (1200×630), apontada por `og:image` no `Base.astro` e
+  no `<head>` da P2. Para refazer: `node scripts/og/gera-og.mjs` (edite `scripts/og/og.html`).
 - Imagens da ficha via Astro Image (`src/assets/ficha`), sempre com o alt original.
 - Animações (entrada dos cartões, grafismos que se desenham) desligadas com prefers-reduced-motion.
 

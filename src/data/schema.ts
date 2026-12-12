@@ -8,6 +8,7 @@ export const siteSchema = z.object({
     titulo: z.string().min(1),
     descricao: z.string().min(50).max(170),
     idioma: z.string(),
+    imagemAlt: z.string().min(1),
   }),
   disciplina: z.object({
     codigo: z.string(),
