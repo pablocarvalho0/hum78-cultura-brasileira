@@ -298,6 +298,72 @@ nav{flex:none;position:relative;flex-wrap:wrap;gap:8px;padding:8px}
 [data-look=site] .cont{font-family:"Source Sans 3",sans-serif}
 [data-look=site][data-mode=dark] .ge{stroke:#f3ead8}[data-look=site][data-mode=dark] .gl text{stroke:#131726}
 </style>
+<style id="hum78-topo">
+/* ===== Topo igual ao do site (Cabecalho.astro): início · 1 2 3 · tema ===== */
+.topo{flex:none;height:64px;background:#f7efdd;border-bottom:1px solid #d8c3a5;position:relative;z-index:20}
+[data-mode=dark] .topo{background:#131726;border-color:#3a3a4a}
+.topo-in{max-width:72rem;height:100%;margin:0 auto;padding:0 max(12px,env(safe-area-inset-left,0px));display:flex;align-items:center;justify-content:space-between;gap:8px}
+.topo a{text-decoration:none}
+.topo-inicio{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px 0 4px;border-radius:999px;font:700 18px Fraunces,Georgia,serif;color:#1a2036}
+.topo-inicio:hover{background:#ecd6bb}
+.topo-cod{background:#1a2036;color:#f7efdd;border-radius:6px;padding:2px 8px;font-size:14px}
+[data-mode=dark] .topo-inicio{color:#f3ead8}[data-mode=dark] .topo-cod{background:#f3ead8;color:#131726}
+.topo-passos{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.topo-passos a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;padding:0 12px;border-radius:999px;font:700 17px Fraunces,Georgia,serif;color:#514a52}
+.topo-passos a span{display:none;font:600 14px "Source Sans 3",system-ui,sans-serif}
+.topo-passos a:hover{background:#ecd6bb}
+.topo-passos a[aria-current=page]{background:#1a2036;color:#f7efdd}
+[data-mode=dark] .topo-passos a{color:#c9bfae}[data-mode=dark] .topo-passos a[aria-current=page]{background:#f3ead8;color:#131726}
+@media(min-width:768px){.topo-passos a span{display:inline}}
+@media(max-width:639px){.topo-txt{display:none}.topo-passos a{padding:0}}
+.topo :focus-visible{outline:3px solid #a8350f;outline-offset:2px}
+#kthm-slot #kthm{position:static;min-height:44px;padding:0 16px;font:600 14px "Source Sans 3",system-ui,sans-serif;background:#fffaf0;color:#1a2036;border:1px solid #d8c3a5;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+html[data-mode=dark] #kthm-slot #kthm{background:#1c2236;color:#f3ead8;border-color:#3a3a4a}
+
+/* Barra de baixo: posição + nome da tela (no lugar de 24 bolinhas) */
+.count{display:inline-flex!important;flex-direction:column;align-items:center;line-height:1.15;min-width:9em;max-width:42vw;font:600 14px Inter,sans-serif;color:var(--ink)}
+.count b{font-variant-numeric:tabular-nums}
+.count span{font-weight:400;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+[data-look=site] .count{font-family:"Source Sans 3",sans-serif}
+#dots{display:none!important}
+.topo nav{position:static;display:block;padding:0;border:0;background:none;gap:0}
+nav .play{white-space:nowrap}
+nav[aria-label=Navegação]{flex-wrap:nowrap!important;justify-content:center;gap:8px}
+nav #prev,nav #next{min-width:52px!important;flex:none}
+.looks{flex:none}
+@media(max-width:1199px){nav .play{display:none}}
+@media(max-width:560px){.looks span{display:none}.count{min-width:0;flex:1 1 auto}.looks button{padding:0 10px!important}}
+@media(max-width:359px){.topo-in{gap:4px;padding:0 8px}.topo-cod{font-size:13px;padding:2px 6px}.topo-passos{gap:2px}#kthm-slot #kthm{padding:0 8px;gap:4px}}
+
+/* Tela final: próximo trabalho */
+.fim .in{display:block!important;max-width:820px}
+.fim-links{display:grid;gap:12px;margin-top:20px}
+@media(min-width:640px){.fim-links{grid-template-columns:1fr 1.3fr}}
+.fim-links a{display:flex;flex-direction:column;justify-content:center;min-height:72px;padding:12px 20px;border-radius:16px;font-weight:700;text-decoration:none;border:2px solid var(--line);color:var(--ink);background:var(--card)}
+.fim-links a small{font-weight:400;font-size:13px;opacity:.8}
+.fim-links .fim-prox{background:var(--green);color:var(--bg);border-color:var(--green)}
+
+/* ===== Capa "Depois": clara como a home do site, foto emoldurada com sombra urucum ===== */
+[data-look=site] .hero{background:#f7efdd;color:#1a2036;position:relative}
+[data-look=site][data-mode=dark] .hero{background:#131726;color:#f3ead8}
+[data-look=site] .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='22'%3E%3Cpath d='M0 6 L9 2 L18 6 L27 2 L36 6' fill='none' stroke='%231a2036' stroke-width='1.6'/%3E%3Cpath d='M0 15 L9 9 L18 15 L27 9 L36 15' fill='none' stroke='%23c84a1c' stroke-width='2.4'/%3E%3Cpath d='M0 20 L9 16 L18 20 L27 16 L36 20' fill='none' stroke='%231a2036' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x left bottom/36px 22px;opacity:.9}
+[data-look=site] .hero .in{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center;max-width:1180px;padding-bottom:26px}
+[data-look=site] .hero .in>div{max-width:none!important}
+[data-look=site] .hero img{display:block!important;width:100%;height:min(66vh,580px);max-height:none;object-fit:cover;border-radius:18px;box-shadow:12px 12px 0 #c84a1c}
+[data-look=site] .hero h1{color:#1a2036;font-size:clamp(40px,6.4vw,92px);line-height:.98}
+[data-look=site] .hero h1::after{content:"";display:block;width:96px;height:6px;margin-top:18px;border-radius:3px;background:linear-gradient(90deg,#c84a1c 0 50%,#ecd6bb 50%)}
+[data-look=site] .hero .lead{color:#2c3656;font-size:clamp(16px,1.4vw,19px)}
+[data-look=site] .hero .by{color:#1a2036}
+[data-look=site] .hero .tag{background:#a8350f;color:#fff!important}
+[data-look=site][data-mode=dark] .hero h1,[data-look=site][data-mode=dark] .hero .by{color:#f3ead8}[data-look=site][data-mode=dark] .hero .lead{color:#d7cdb9}
+@media(max-width:899px){
+  [data-look=site] .hero{background:#f7efdd}
+  [data-look=site] .hero .in{grid-template-columns:minmax(0,1fr);gap:16px;align-self:center}
+  [data-look=site] .hero img{order:-1;height:34svh;box-shadow:8px 8px 0 #c84a1c}
+  [data-look=site] .hero h1{font-size:clamp(34px,10vw,48px)}
+  [data-look=site] .hero h1::after{margin-top:10px;height:5px}
+}
+</style>
 <style id="kthm-css">.kthm-bar{display:flex;justify-content:flex-end;padding:8px 12px 0}.kthm-fix{position:fixed;top:max(8px,env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:2147483000}#kthm{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(0,0,0,.18);background:#fff;color:#1a1a1a;font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.08)}html[data-mode=dark] #kthm{background:#1e1f22;color:#f2f2f2;border-color:rgba(255,255,255,.22)}#kthm svg{width:16px;height:16px;flex:none}#kthm:focus-visible{outline:2px solid currentColor;outline-offset:2px}@media print{.kthm-bar,#kthm{display:none}}</style><script id="kthm-js">/* Tema: abre sempre no claro; escuro so pelo botao (escolha salva neste navegador) */(function(){var d=document.documentElement,K="hum78-mode",DT=1,m="light",R=new Map(),L=[],busy=0;try{if(localStorage.getItem(K)==="dark")m="dark"}catch(e){}
 var SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
 function fx(q){return String(q).replace(/\(\s*prefers-color-scheme\s*:\s*(dark|light)\s*\)/gi,function(a,v){return v.toLowerCase()===m?"(min-width:0px)":"(min-width:99999px)"})}
@@ -306,11 +372,19 @@ function scan(){for(var i=0;i<document.styleSheets.length;i++){var r=null;try{r=
 var mm=window.matchMedia;if(mm){window.matchMedia=function(q){if(!/prefers-color-scheme/i.test(String(q)))return mm.call(window,q);var o={media:String(q),onchange:null,_f:[],addEventListener:function(t,f){if(f)o._f.push(f)},removeEventListener:function(t,f){var i=o._f.indexOf(f);if(i>=0)o._f.splice(i,1)},addListener:function(f){if(f)o._f.push(f)},removeListener:function(f){o.removeEventListener("change",f)},dispatchEvent:function(){return true}};Object.defineProperty(o,"matches",{get:function(){return mm.call(window,fx(q)).matches}});L.push(o);return o}}
 function apply(){busy=1;d.setAttribute("data-mode",m);if(DT)d.setAttribute("data-theme",m);d.style.colorScheme=m;scan();R.forEach(function(t,x){try{x.media.mediaText=fx(t)}catch(e){}});busy=0;var b=document.getElementById("kthm");if(b){b.innerHTML=m==="dark"?SUN+"<span>Claro</span>":MOON+"<span>Escuro</span>";b.setAttribute("aria-label",m==="dark"?"Mudar para o tema claro":"Mudar para o tema escuro")}}
 if(DT)new MutationObserver(function(){if(!busy&&d.getAttribute("data-theme")!==m)d.setAttribute("data-theme",m)}).observe(d,{attributes:true,attributeFilter:["data-theme"]});
-function btn(){if(document.getElementById("kthm"))return;var bd=document.body,w=null,b=document.createElement("button");b.id="kthm";b.type="button";b.onclick=function(){m=m==="dark"?"light":"dark";try{localStorage.setItem(K,m)}catch(e){}apply();L.forEach(function(o){var ev={matches:o.matches,media:o.media};o._f.forEach(function(f){try{f.call(o,ev)}catch(e){}});if(o.onchange)try{o.onchange(ev)}catch(e){}})};var cs=getComputedStyle(bd);if(/flex|grid/.test(cs.display)||cs.overflowY==="hidden"){b.className="kthm-fix";bd.appendChild(b)}else{w=document.createElement("div");w.className="kthm-bar";w.appendChild(b);bd.insertBefore(w,bd.firstChild)}apply();setTimeout(function(){var r=b.getBoundingClientRect();if(r.bottom<=0)return;var e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(e&&!b.contains(e)){if(w)w.style.justifyContent="flex-start";else{b.style.right="auto";b.style.left="max(8px,env(safe-area-inset-left,0px))"}}},300)}
+function btn(){if(document.getElementById("kthm"))return;var bd=document.body,w=null,b=document.createElement("button");b.id="kthm";b.type="button";b.onclick=function(){m=m==="dark"?"light":"dark";try{localStorage.setItem(K,m)}catch(e){}apply();L.forEach(function(o){var ev={matches:o.matches,media:o.media};o._f.forEach(function(f){try{f.call(o,ev)}catch(e){}});if(o.onchange)try{o.onchange(ev)}catch(e){}})};var sl=document.getElementById("kthm-slot");if(sl){sl.appendChild(b);apply();return}var cs=getComputedStyle(bd);if(/flex|grid/.test(cs.display)||cs.overflowY==="hidden"){b.className="kthm-fix";bd.appendChild(b)}else{w=document.createElement("div");w.className="kthm-bar";w.appendChild(b);bd.insertBefore(w,bd.firstChild)}apply();setTimeout(function(){var r=b.getBoundingClientRect();if(r.bottom<=0)return;var e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);if(e&&!b.contains(e)){if(w)w.style.justifyContent="flex-start";else{b.style.right="auto";b.style.left="max(8px,env(safe-area-inset-left,0px))"}}},300)}
 apply();if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",btn);else btn();window.addEventListener("load",apply)})();</script><style id="hum78-back-css">@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}.hum78-back-bar{position:sticky;top:0;z-index:2147482000;padding:6px 12px 0;pointer-events:none;display:flex;flex-wrap:wrap;gap:8px}.hum78-back{pointer-events:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(0,0,0,.18);background:#fff;color:#1c2340;font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;box-shadow:0 1px 3px rgba(0,0,0,.08)}html[data-mode=dark] .hum78-back{background:#1e1f22;color:#f2f2f2;border-color:rgba(255,255,255,.22)}.hum78-back:focus-visible{outline:2px solid currentColor;outline-offset:2px}@media print{.hum78-back-bar{display:none}}</style>
 </head>
 <body>
-<div class="hum78-back-bar"><a class="hum78-back" href="../">← Voltar ao HUM-78</a> <a class="hum78-back" href="../portfolio/" aria-label="Próximo trabalho: 3, Portfólio">3 · Portfólio →</a></div>
+<header class="topo"><div class="topo-in">
+  <a class="topo-inicio" href="../" aria-label="Início do HUM-78"><span class="topo-cod">HUM-78</span><span class="topo-txt">Início</span></a>
+  <nav aria-label="Os três trabalhos"><ol class="topo-passos">
+    <li><a href="../sala-de-musica/" aria-label="Trabalho 1: Ficha">1<span>Ficha</span></a></li>
+    <li><a href="./" aria-current="page" aria-label="Trabalho 2: P2">2<span>P2</span></a></li>
+    <li><a href="../portfolio/" aria-label="Trabalho 3: Portfólio">3<span>Portfólio</span></a></li>
+  </ol></nav>
+  <span id="kthm-slot"></span>
+</div></header>
 <main class="deck" id="deck">
 <section class="s hero" aria-label="Capa"><div class="in cover">
   <div>
@@ -575,10 +649,19 @@ apply();if(document.readyState==="loading")document.addEventListener("DOMContent
   </ol>
 </div></section>
 
+<section class="s fim" aria-label="Fim da P2"><div class="in">
+  <span class="tag">Fim da P2</span>
+  <h2>Continuar</h2>
+  <div class="fim-links">
+    <a class="fim-voltar" href="../"><small>Trabalho 2 de 3</small>Voltar ao início</a>
+    <a class="fim-prox" href="../portfolio/"><small>Próximo: trabalho 3</small>O aprendizado em Cultura Brasileira →</a>
+  </div>
+</div></section>
+
 </main>
 <div class="bar" id="bar"></div><nav aria-label="Navegação"><div class="looks" role="group" aria-label="Visual da P2"><span>Visual</span><button data-l="a">Antes</button><button data-l="site">Depois</button></div>
   <button id="prev" aria-label="Anterior">‹</button>
-  <div class="dots" id="dots"></div><span class="count" id="count" aria-live="polite"></span>
+  <div class="dots" id="dots" hidden></div><span class="count" id="count" aria-live="polite"></span>
   <button id="next" aria-label="Próxima">›</button><button class="play" id="play">Tela cheia</button>
 </nav>
 <script>
@@ -587,7 +670,7 @@ const deck=document.getElementById('deck'),slides=[...deck.querySelectorAll(":sc
 dots.innerHTML=slides.map((_,i)=>`<button data-i="${i}" aria-label="Tela ${i+1}">${i+1}</button>`).join('');
 const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({inline:'start',block:'nearest'})};
 const cur=()=>Math.round(deck.scrollLeft/deck.clientWidth);
-const mark=()=>{const c=cur();const ct=document.getElementById('count');if(ct)ct.textContent=(c+1)+' / '+slides.length;dots.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',i===c))};
+const mark=()=>{const c=cur();const ct=document.getElementById('count');if(ct){const nm=(slides[c].getAttribute('aria-label')||'').replace(' (continuação)',' (cont.)');ct.innerHTML='<b>'+(c+1)+' / '+slides.length+'</b><span>'+nm+'</span>'}dots.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',i===c))};
 deck.addEventListener('scroll',()=>requestAnimationFrame(mark));mark();
 document.documentElement.classList.add('js');
 slides.forEach(sl=>{let i=0;sl.querySelectorAll('.tag,h1,h2,.lead,.by,dt,dd,.tie,.note').forEach(el=>{el.style.transitionDelay=Math.min(i++*60,480)+'ms'})});

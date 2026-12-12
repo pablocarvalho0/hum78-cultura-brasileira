@@ -167,6 +167,15 @@
 }
 
 @layer components {
+  /* Abas que rolam de lado: a borda direita esmaece para indicar que há mais. */
+  .trilho {
+    scroll-padding-inline: 1rem;
+    mask-image: linear-gradient(90deg, #000 calc(100% - 2rem), transparent);
+  }
+  .trilho:hover,
+  .trilho:focus-within {
+    mask-image: none;
+  }
   /* Texto corrido dos trabalhos (ficha e portfólio) */
   .prosa p {
     margin: 0 0 0.8em;

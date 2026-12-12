@@ -1,0 +1,26 @@
+# TEMPORÁRIO: checa a branch de revisão (prettier diff, lint, tipos, build e auditoria de layout).
+name: Checar branch
+on:
+  push:
+    branches: [revisao]
+jobs:
+  checar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx prettier --write . && git diff
+      - run: npm run lint
+      - run: npm run check
+      - run: npm run build
+        env:
+          BASE_PATH: /hum78-cultura-brasileira/
+      - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - run: |
+          npx astro preview --port 4321 &
+          sleep 6
+          cp .github/auditoria.mjs ./auditoria.mjs && node auditoria.mjs
