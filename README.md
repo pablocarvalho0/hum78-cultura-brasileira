@@ -5,9 +5,15 @@ Stefania Sabino Roque), por **Pablo Carvalho do Nascimento dos Santos**, Engenha
 
 **No ar:** https://pablocarvalho0.github.io/hum78-cultura-brasileira/
 
+![Home do site: título HUM-78 Cultura Brasileira, faixa de grafismo em zigue-zague e os três trabalhos em cartões](docs/img/home.png)
+
+| Ficha no celular                                                                                 | Portfólio no tema escuro                                                                                                               |
+| ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| ![Ficha da Sala de Música aberta num celular, com o logo do DepCult](docs/img/ficha-celular.png) | ![Portfólio do exame no tema escuro, com as abas Resumo, Conceito, Procedimento, Atitude e Fontes e IA](docs/img/portfolio-escuro.png) |
+
 | rota               | trabalho                                                                   | formato                   |
 | ------------------ | -------------------------------------------------------------------------- | ------------------------- |
-| `/`                | hub: a disciplina, os três trabalhos e o percurso do semestre              |                           |
+| `/`                | hub: a disciplina e os três trabalhos                                      |                           |
 | `/sala-de-musica/` | Ficha de bem cultural (Lugares): Sala de Piano e Sala de Música do DepCult | dupla, com Gustavo Mônaco |
 | `/p2-curitiba/`    | P2: Inventário Participativo de Curitiba (apresentação original)           | individual                |
 | `/portfolio/`      | Exame: portfólio do aprendizado                                            | individual                |
@@ -29,14 +35,44 @@ Fontsource, no mesmo molde do site do RondonITA. Conteúdo variável em `src/dat
 em `src/styles/theme.css`. A ficha e o portfólio são extraídos verbatim dos originais por
 `scripts/extrai-fontes.py`. Detalhes e regras em [`CLAUDE.md`](CLAUDE.md).
 
+**Sobre o `scripts/extrai-fontes.py`:** ele lê o HTML original dos artefatos em `source/`, que fica
+fora do git. **O build não precisa dele.** Os JSON gerados (`src/data/ficha.json` e
+`src/data/portfolio.json`) já estão versionados, então `npm ci && npm run build` funciona num clone
+limpo. O script só serve para reextrair se um trabalho original mudar.
+
 Deploy: GitHub Actions publica no Pages a cada push na `main`.
 
-## Identidade visual
+## Decisões (por que está feito assim)
 
-Paleta das tintas naturais (urucum, jenipapo, argila, palha) e grafismos geométricos **originais**
-(linhas de rio em zigue-zague, losangos encadeados, faixas trançadas). Nenhum grafismo de povo
-indígena específico foi copiado: ver a nota em Portfólio → Fontes e IA.
+- **Os trabalhos não foram reescritos.** O texto da ficha e do portfólio é extraído por script, tal
+  como foi entregue, em vez de reescrito à mão para caber no site. Assim o site é uma nova
+  apresentação de trabalhos já avaliados, não uma nova versão deles. Só os títulos de navegação são
+  novos.
+- **A P2 continua quase intacta.** É a apresentação original. Só ganhou os links de volta ao hub e
+  para o portfólio, o tema compartilhado e a transição de página.
+- **Grafismos originais, não copiados.** Grafismos como o Kusiwa wajãpi (registrado pelo IPHAN) e o
+  Kene huni kuin são patrimônio desses povos. Usá-los como enfeite numa disciplina _sobre_ cultura
+  brasileira seria contradizer o que ela ensina. Por isso as faixas do site (rio em zigue-zague,
+  losangos, trança) foram desenhadas do zero.
+- **Paleta das tintas naturais, com contraste medido.** Urucum, jenipapo, argila e palha. Cada par
+  de cor e fundo foi conferido no padrão WCAG AA, e as razões ficam anotadas no topo de
+  `src/styles/theme.css`.
+- **Feito para o celular, que é onde vão abrir.** Funciona em 360 px sem rolagem lateral, com toques
+  de pelo menos 44 px e vídeos com `playsinline`.
+- **Funciona sem JavaScript.** As abas da ficha e do portfólio usam o endereço (`#s1`, `#conceito`…)
+  e, sem JS, todo o conteúdo aparece em sequência. O React só entra no botão de tema.
+- **Respeita quem prefere menos movimento.** As animações de entrada e os grafismos que se desenham
+  são desligados com `prefers-reduced-motion`.
+- **O tema abre sempre claro.** O escuro é escolha explícita, pelo botão, e vale também na P2.
 
 ## Uso de IA
 
-Feito com apoio do Claude (Anthropic), como declarado no portfólio.
+Feito com apoio do Claude (Anthropic), como declarado no portfólio e no rodapé de cada página. As
+regras que a IA seguiu (não reescrever os trabalhos, não copiar grafismos de povos específicos,
+preservar a autoria) estão escritas em [`CLAUDE.md`](CLAUDE.md), versionado junto com o código.
+
+## Licença
+
+- **Código:** MIT, ver [`LICENSE`](LICENSE).
+- **Conteúdo dos trabalhos** (textos, fotos, vídeos, a P2): CC BY-NC 4.0, com crédito aos autores,
+  ver [`LICENSE-CONTEUDO.md`](LICENSE-CONTEUDO.md).
