@@ -1,7 +1,7 @@
 ---
 import Grafismo from "@/components/Grafismo.astro";
 import { site } from "@/data/schema";
-const { disciplina, aluno } = site;
+const { disciplina, aluno, intro } = site;
 ---
 
 <section aria-labelledby="hero-titulo">
@@ -16,6 +16,7 @@ const { disciplina, aluno } = site;
     <p class="mt-3 text-lg">
       <b>{aluno.nome}</b> · {aluno.curso}
     </p>
+    <p class="mt-5 max-w-[62ch] text-lg text-jenipapo-2">{intro}</p>
   </div>
   <Grafismo tipo="rio" class="h-8 sm:h-10" />
 </section>

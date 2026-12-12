@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Curitiba HUM-78</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 /* VOICE: pessoal e acadêmico, apresentação oral curta
    IDEA: um caderno de fichas de inventário, uma ficha por tela
@@ -213,6 +213,90 @@ h2{font-size:44px}dt,dd{padding:9px 0}
 .gl path{fill:none;stroke:#d98e1f;stroke-width:3;stroke-dasharray:8 7}
 .gl text{font-size:19px;font-weight:700;font-style:italic;fill:#9a5a00;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:7px;stroke-linejoin:round}
 .js .s.on .focus .gl:not(.hi){opacity:.12}
+
+/* ===== Apresentação: cada tela cabe inteira na janela (sem rolar), em qualquer largura ===== */
+html,body{height:100%}
+body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.hum78-back-bar{position:relative!important;flex:none}
+.deck{flex:1;min-height:0;align-items:stretch!important}
+.s{height:100%;overflow:hidden!important;display:flex;align-items:safe center;padding:12px max(4vw,14px) 10px}
+.s.scroll{overflow-y:auto!important}
+.in{width:100%}
+.hero{min-height:0!important}
+nav{flex:none;position:relative;flex-wrap:wrap;gap:8px;padding:8px}
+.looks{position:static;display:inline-flex;align-items:center;gap:2px;background:var(--card);border:1px solid var(--line);padding:3px;border-radius:99px}
+.looks span{font:600 12px Inter,sans-serif;color:var(--muted);padding:0 6px 0 8px}
+.looks button{min-height:36px!important;min-width:0!important;font-size:13px!important;color:var(--ink)!important;border:0!important;background:transparent!important;border-radius:99px!important;padding:0 12px!important}
+.looks button[aria-pressed=true]{background:var(--green)!important;color:var(--bg)!important}
+.count{display:none;font:600 14px Inter,sans-serif;color:var(--muted);min-width:4.5em;text-align:center;font-variant-numeric:tabular-nums}
+@media(max-width:899px){
+  body{font-size:15px}
+  h2{font-size:clamp(22px,6.4vw,30px)!important;margin-bottom:8px}
+  .tag{margin-bottom:8px}
+  dt,dd{padding:6px 0}
+  dl{margin-top:8px}
+  .ph{margin-top:10px;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .ph:not(:has(figure:nth-child(2))){grid-template-columns:minmax(0,1fr)!important}
+  .ph img,.ph video{height:19svh!important}
+  .ph.g4 img{height:12.5svh!important}
+  .ph video.tall{height:38svh!important;width:auto;margin:0 auto}
+  .ph figcaption{font-size:12px}
+  .cover img{display:none}
+  .hero .in{align-self:flex-end}
+  .ties{gap:8px;margin-top:10px}.tie{padding:10px 12px}
+  nav .dots{display:none}
+  nav .count{display:inline-block}
+  nav .play{display:none}
+}
+
+/* ===== Visual "Depois": a mesma identidade do site (urucum, jenipapo, argila, palha) ===== */
+[data-look=site]{--bg:#f7efdd;--ink:#1a2036;--muted:#514a52;--green:#1a2036;--card:#fffaf0;--amb:#a8350f;--line:#d8c3a5}
+[data-look=site][data-mode=dark]{--bg:#131726;--ink:#f3ead8;--muted:#c9bfae;--green:#f3ead8;--card:#1c2236;--amb:#f39167;--line:#3a3a4a}
+[data-look=site] body{background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif}
+[data-look=site] .s{padding-left:max(4vw,14px);background:var(--bg);color:var(--ink)}
+[data-look=site] h1,[data-look=site] h2,[data-look=site] .tie b,[data-look=site] .rf .cd b{font-family:Fraunces,Georgia,serif!important;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+[data-look=site] h2::after{content:"";display:block;width:72px;height:4px;margin-top:10px;border-radius:2px;background:linear-gradient(90deg,#a8350f 0 50%,#ecd6bb 50%)}
+[data-look=site] .tag{background:var(--amb);color:#fff!important;border-radius:99px;font-family:"Source Sans 3",sans-serif;font-weight:700}
+[data-look=site][data-mode=dark] .tag{color:#131726!important}
+[data-look=site] dl{border-top:3px solid var(--ink)}
+[data-look=site] dt{color:var(--amb);font-weight:700}
+[data-look=site] dt,[data-look=site] dd{border-color:var(--line)}
+[data-look=site] .ph figure{border:0;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgb(26 32 54/.06),0 10px 28px -12px rgb(26 32 54/.28)}
+[data-look=site] .ph img,[data-look=site] .ph video{border-radius:0}
+[data-look=site] .ph figcaption{background:transparent;color:var(--muted);font-weight:600;padding:6px 10px}
+[data-look=site] .hero{background:linear-gradient(90deg,rgba(26,32,54,.95) 0 46%,rgba(26,32,54,.35)),url(img/340d9c6c.jpg) center/cover}
+@media(max-width:899px){[data-look=site] .hero{background:linear-gradient(180deg,rgba(26,32,54,.45),rgba(26,32,54,.95) 55%),url(img/340d9c6c.jpg) center/cover}}
+[data-look=site] .hero h1,[data-look=site] .hero .by{color:#f7efdd}[data-look=site] .hero .lead{color:#ecd6bb}
+[data-look=site] .hero .tag{background:#f7efdd;color:#a8350f!important}
+[data-look=site] .dark{background:#1a2036;color:#f7efdd}
+[data-look=site] .dark h2{color:#f7efdd}
+[data-look=site] .dark .tie{background:#2c3656;color:#f7efdd;border-radius:14px}
+[data-look=site] .dark .tie b{color:#f8dccb}
+[data-look=site] .dark .tag{background:#f39167;color:#131726!important}
+[data-look=site] .bar{background:var(--amb)}
+[data-look=site] .dots button[aria-current=true]{background:var(--ink);color:var(--bg)}
+[data-look=site] nav{background:var(--bg)}
+[data-look=site] nav button{background:var(--card);color:var(--ink);border-color:var(--line)}
+[data-look=site] .refs a{color:var(--amb)}
+[data-look=site] .rsub{color:var(--muted)}
+[data-look=site] .rv{stroke:#ecd6bb;opacity:1}[data-look=site] .ra{stroke:#1a2036}[data-look=site] .rm{stroke:#f7efdd}
+[data-look=site] .st .ic,[data-look=site] .st .lb{background:#1a2036}
+[data-look=site] .st .lb i,[data-look=site] .st .cd b i{color:#f39167}
+[data-look=site] .st .cd{border-color:#1a2036;background:#fffaf0;color:#1a2036}
+[data-look=site] .st.fin .ic{background:#a8350f}[data-look=site] .st.fin .ic svg{stroke:#fff}
+[data-look=site] .st.fin .lb{background:#a8350f;color:#fff}
+[data-look=site] .st.fin .cd{background:#1a2036;color:#f7efdd;border-color:#a8350f}[data-look=site] .st.fin .cd b{color:#f8dccb}
+[data-look=site] .ge{stroke:#1a2036}
+[data-look=site] .gc rect{fill:#1a2036}[data-look=site] .gmain rect{fill:#a8350f}
+[data-look=site] .gc text{font-family:Fraunces,Georgia,serif}
+[data-look=site] .gf rect{fill:#fffaf0;stroke:#1a2036}[data-look=site] .gf:hover rect{fill:#f8dccb}
+[data-look=site] .gf circle{fill:#a8350f}
+[data-look=site] .gl path{stroke:#a8350f}[data-look=site] .gl text{fill:#a8350f;stroke:#f7efdd}
+/* medição: sem animação nem deslocamento */
+.fitting .s *{transition:none!important;transform:none!important}
+.cont{display:block;font:600 13px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+[data-look=site] .cont{font-family:"Source Sans 3",sans-serif}
+[data-look=site][data-mode=dark] .ge{stroke:#f3ead8}[data-look=site][data-mode=dark] .gl text{stroke:#131726}
 </style>
 <style id="kthm-css">.kthm-bar{display:flex;justify-content:flex-end;padding:8px 12px 0}.kthm-fix{position:fixed;top:max(8px,env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:2147483000}#kthm{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(0,0,0,.18);background:#fff;color:#1a1a1a;font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.08)}html[data-mode=dark] #kthm{background:#1e1f22;color:#f2f2f2;border-color:rgba(255,255,255,.22)}#kthm svg{width:16px;height:16px;flex:none}#kthm:focus-visible{outline:2px solid currentColor;outline-offset:2px}@media print{.kthm-bar,#kthm{display:none}}</style><script id="kthm-js">/* Tema: abre sempre no claro; escuro so pelo botao (escolha salva neste navegador) */(function(){var d=document.documentElement,K="hum78-mode",DT=1,m="light",R=new Map(),L=[],busy=0;try{if(localStorage.getItem(K)==="dark")m="dark"}catch(e){}
 var SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
@@ -294,10 +378,18 @@ apply();if(document.readyState==="loading")document.addEventListener("DOMContent
     <dt>Quando</dt><dd>02/11/2026</dd>
     <dt>Onde</dt><dd>Ginásio da Nikkei Curitiba (Associação Cultural e Beneficente Nipo-Brasileira de Curitiba), sede no bairro Uberaba. A entidade completou 80 anos em agosto de 2026.</dd>
     <dt>Quem faz</dt><dd>A comunidade nipo-brasileira, com times de vários clubes. Mascote com a bandeira do Japão na faixa, patrocinadores da colônia.</dd>
+  </dl>
+  <div class="ph"><figure><img src="img/889d2b46.jpg" alt="Premiação com o mascote"><figcaption>Premiação com o mascote</figcaption></figure></div>
+</div></section>
+
+<section class="s" aria-label="Celebração (continuação)"><div class="in">
+  <span class="tag">Celebrações</span>
+  <h2>13ª Copa Nikkei Curitiba: a etapa nacional <small class="cont">continuação</small></h2>
+  <dl>
     <dt>O que vi</dt><dd>Fui acompanhar a Ana, que jogou pelo time feminino e levou a medalha de prata. A premiação virou festa na quadra, com o mascote no meio dos times.</dd>
     <dt>Significado</dt><dd>Um esporte "brasileiro" vivido como espaço de identidade japonesa: a matriz que não está entre as três de Darcy também forma os "Brasis".</dd>
   </dl>
-  <div class="ph"><figure><img src="img/889d2b46.jpg" alt="Premiação com o mascote"><figcaption>Premiação com o mascote</figcaption></figure><figure><img src="img/ca4b061b.jpg" alt="Medalha de prata, feminino"><figcaption>Medalha de prata, feminino</figcaption></figure></div>
+  <div class="ph"><figure><img src="img/ca4b061b.jpg" alt="Medalha de prata, feminino"><figcaption>Medalha de prata, feminino</figcaption></figure></div>
 </div></section>
 
 <section class="s" aria-label="Forma de Expressão"><div class="in">
@@ -330,11 +422,19 @@ apply();if(document.readyState==="loading")document.addEventListener("DOMContent
     <dt>Quando</dt><dd>01/11/2026, domingo de manhã. A feira acontece todo domingo, desde 1971, e é a segunda maior feira de artesanato do Brasil.</dd>
     <dt>Onde</dt><dd>Largo da Ordem e ruas de paralelepípedo do centro histórico, ao redor do Museu Paranaense. Da sacada do museu dá para ver a fileira de barracas de lona laranja.</dd>
     <dt>O que vi</dt><dd>No meio das barracas, um grupo que compra, restaura e vende carros antigos expôs modelos de fábrica brasileira: Puma, Brasília, Gurgel BR-800. Gente de todas as idades parando para olhar e conversar com os donos.</dd>
-    <dt>Roda de choro</dt><dd>Na sombra de uma árvore, no meio das barracas, um grupo tocava choro para quem passava (próxima tela).</dd>
+  </dl>
+  <div class="ph"><figure><img src="img/feira-varanda.jpg" alt="Pablo e Ana na sacada do museu, com as barracas da feira atrás"><figcaption>As barracas vistas da sacada do museu</figcaption></figure><figure><img src="img/feira-brasilia.jpg" alt="Brasília laranja entre as mesas da feira"><figcaption>Brasília entre as mesas da feira</figcaption></figure></div>
+</div></section>
+
+<section class="s" aria-label="Feira (continuação)"><div class="in">
+  <span class="tag">Lugares · Celebrações</span>
+  <h2>Feira do Largo da Ordem: a rua de domingo <small class="cont">continuação</small></h2>
+  <dl>
     <dt>Restauro</dt><dd>O museu também restaura: o painel da exposição conta que obras de Frederico Lange de Morretes e Alfredo Andersen foram restauradas para voltar ao público. Na rua, quem restaura são particulares, e o carro volta a circular à venda. Quem decide o que merece ser restaurado, e para quem?</dd>
     <dt>Significado</dt><dd>A feira vira lugar porque se repete toda semana. Artesanato, carro antigo e choro dividem a mesma rua, e cada grupo traz a sua memória do que é "brasileiro".</dd>
+    <dt>Roda de choro</dt><dd>Na sombra de uma árvore, no meio das barracas, um grupo tocava choro para quem passava (próxima tela).</dd>
   </dl>
-  <div class="ph g4"><figure><img src="img/feira-varanda.jpg" alt="Pablo e Ana na sacada do museu, com as barracas da feira atrás"><figcaption>As barracas vistas da sacada do museu</figcaption></figure><figure><img src="img/feira-brasilia.jpg" alt="Brasília laranja entre as mesas da feira"><figcaption>Brasília entre as mesas da feira</figcaption></figure><figure><img src="img/feira-puma.jpg" alt="Puma amarelo de corrida na rua de paralelepípedo"><figcaption>Puma, esportivo brasileiro</figcaption></figure><figure><img src="img/feira-br800.jpg" alt="Gurgel BR-800 azul"><figcaption>Gurgel BR-800</figcaption></figure></div>
+  <div class="ph"><figure><img src="img/feira-puma.jpg" alt="Puma amarelo de corrida na rua de paralelepípedo"><figcaption>Puma, esportivo brasileiro</figcaption></figure><figure><img src="img/feira-br800.jpg" alt="Gurgel BR-800 azul"><figcaption>Gurgel BR-800</figcaption></figure></div>
 </div></section>
 
 <section class="s" aria-label="Roda de choro"><div class="in">
@@ -343,11 +443,18 @@ apply();if(document.readyState==="loading")document.addEventListener("DOMContent
   <dl>
     <dt>Onde</dt><dd>01/11, Feira do Largo da Ordem. O grupo tocava sentado nos bancos, na sombra de uma árvore, sobre a calçada de pedrinhas.</dd>
     <dt>Quem toca</dt><dd>Flauta transversal, flugelhorn, violão, cavaquinho e pandeiro. Partitura na estante, mas a música corre solta, e quem passa para, escuta e filma.</dd>
+  </dl>
+  <div class="ph"><figure><video class="tall" src="img/choro.mp4" poster="img/choro-poster.jpg" autoplay muted loop playsinline controls></video><figcaption>Roda de choro na feira, 01/11 (toque no vídeo para ouvir)</figcaption></figure></div>
+</div></section>
+
+<section class="s" aria-label="Roda de choro (continuação)"><div class="in">
+  <span class="tag">Formas de Expressão</span>
+  <h2>Roda de choro na feira <small class="cont">continuação</small></h2>
+  <dl>
     <dt>Eu e o choro</dt><dd>Cheguei de fora e entrei na roda para tocar junto. Desse momento não ficou gravação; o vídeo mostra o grupo tocando.</dd>
     <dt>Patrimônio</dt><dd>O choro foi registrado pelo Iphan como Patrimônio Cultural do Brasil em fevereiro de 2024, no Livro das Formas de Expressão.</dd>
     <dt>Significado</dt><dd>A roda é aberta: um desconhecido pode chegar e tocar junto. O choro, gênero brasileiro, funcionou como linguagem comum entre gente que nunca tinha se visto.</dd>
   </dl>
-  <div class="ph"><figure><video class="tall" src="img/choro.mp4" poster="img/choro-poster.jpg" autoplay muted loop playsinline controls></video><figcaption>Roda de choro na feira, 01/11 (toque no vídeo para ouvir)</figcaption></figure></div>
 </div></section>
 
 <section class="s" aria-label="Museu: a exposição"><div class="in">
@@ -356,11 +463,19 @@ apply();if(document.readyState==="loading")document.addEventListener("DOMContent
   <dl>
     <dt>Museu</dt><dd>Museu Paranaense, no Palácio São Francisco. Fundado em 1876, é o museu mais antigo do Paraná.</dd>
     <dt>Exposição</dt><dd>"Objeto Sujeito", com curadoria de Pollyana Quintella (Pinacoteca de São Paulo) junto com Felipe Vilas Bôas e Richard Romanini, do museu. Foram nove meses de trabalho. O título vem de um poema de Paulo Leminski.</dd>
-    <dt>O texto da entrada</dt><dd>O painel de abertura alerta para os perigos de mostrar a história. Ele cita Waly Salomão: a memória "é uma ilha de edição". Por isso o museu convida artistas a reler e criticar o acervo, para não apagar a história de grupos que ficaram de fora (próxima tela).</dd>
     <dt>Proposta</dt><dd>Doze artistas contemporâneos, vindos de lugares sociais diversos, responderam a peças do acervo, e obras novas entraram para a coleção. No térreo, uma instalação de cerâmica e carvão ocupa o chão.</dd>
+  </dl>
+  <div class="ph"><figure><img src="img/mu-instalacao.jpg" alt="Instalação de cerâmica e carvão no chão"><figcaption>Instalação de cerâmica e carvão</figcaption></figure></div>
+</div></section>
+
+<section class="s" aria-label="Museu: a exposição (continuação)"><div class="in">
+  <span class="tag">Objetos · Museu Paranaense 1/3</span>
+  <h2>Um museu que pergunta quem conta a história <small class="cont">continuação</small></h2>
+  <dl>
+    <dt>O texto da entrada</dt><dd>O painel de abertura alerta para os perigos de mostrar a história. Ele cita Waly Salomão: a memória "é uma ilha de edição". Por isso o museu convida artistas a reler e criticar o acervo, para não apagar a história de grupos que ficaram de fora (próxima tela).</dd>
     <dt>Significado</dt><dd>Para mim, foi o texto mais importante da visita: o museu admite que pode apagar histórias e se coloca como alvo de crítica. Nas palavras do painel: "Quando posso contar a minha história, sou sujeito."</dd>
   </dl>
-  <div class="ph"><figure><img src="img/mu-objeto-sujeito.jpg" alt="Painel de abertura da exposição Objeto Sujeito"><figcaption>Painel de abertura da exposição</figcaption></figure><figure><img src="img/mu-instalacao.jpg" alt="Instalação de cerâmica e carvão no chão"><figcaption>Instalação de cerâmica e carvão</figcaption></figure></div>
+  <div class="ph"><figure><img src="img/mu-objeto-sujeito.jpg" alt="Painel de abertura da exposição Objeto Sujeito"><figcaption>Painel de abertura da exposição</figcaption></figure></div>
 </div></section>
 
 <section class="s" aria-label="Painel de abertura"><div class="in">
@@ -370,10 +485,18 @@ apply();if(document.readyState==="loading")document.addEventListener("DOMContent
     <dt>O que o painel diz</dt><dd>Lembrar o passado sempre envolve escolher e imaginar. A memória pode ser editada, apagada e distorcida, e o sentido da história é disputado no presente.</dd>
     <dt>História de quem</dt><dd>Por muito tempo o museu contou a história dos grandes homens e símbolos. Quem tem a história contada pelo olhar de outro vira objeto; quem conta a própria história vira sujeito.</dd>
     <dt>A resposta do museu</dt><dd>Chamar artistas para reler o acervo, tensionar as narrativas, revelar ausências e atualizar pontos de vista. Para o painel, ser contemporâneo é conviver com vários tempos ao mesmo tempo, em disputa.</dd>
+  </dl>
+  <div class="ph"><figure><img src="img/mu-objeto-sujeito.jpg" alt="Painel de abertura da exposição Objeto Sujeito"><figcaption>O painel inteiro, na entrada</figcaption></figure></div>
+</div></section>
+
+<section class="s" aria-label="Painel de abertura (continuação)"><div class="in">
+  <span class="tag">Objetos · O texto que conectou tudo</span>
+  <h2>O painel de abertura: quem conta, é sujeito <small class="cont">continuação</small></h2>
+  <dl>
     <dt>Por que me pegou</dt><dd>Na hora em que li, foi o que mais conectou com a disciplina: cultura como disputa, os Brasis de Darcy e o patrimônio como algo que alguém escolhe guardar e contar.</dd>
     <dt>O fio de todas as fichas</dt><dd>A comunidade Nikkei conta a própria história na Copa e no taiko. O choro segue vivo na roda, não na vitrine. Na feira, quem restaura os carros escolhe o que lembrar. No museu, o indígena começa a passar de objeto a sujeito. E o inventário participativo me põe no lugar de quem conta.</dd>
   </dl>
-  <div class="ph"><figure><img src="img/mu-objeto-sujeito.jpg" alt="Painel de abertura da exposição Objeto Sujeito"><figcaption>O painel inteiro, na entrada</figcaption></figure><figure><img src="img/mu-painel-texto.jpg" alt="Trecho do texto do painel, em português"><figcaption>O texto em português, de perto</figcaption></figure></div>
+  <div class="ph"><figure><img src="img/mu-painel-texto.jpg" alt="Trecho do texto do painel, em português"><figcaption>O texto em português, de perto</figcaption></figure></div>
 </div></section>
 
 <section class="s" aria-label="Museu: matriz indígena"><div class="in">
@@ -383,11 +506,19 @@ apply();if(document.readyState==="loading")document.addEventListener("DOMContent
     <dt>Vitrine</dt><dd>Vaso de cerâmica, contas entalhadas, pontas de flecha em pedra e um osso trabalhado: objetos indígenas anteriores à cidade.</dd>
     <dt>Retratos</dt><dd>Fotos de Vladimir Kozák, dos anos 1950, de indígenas Xavante e Kaapor.</dd>
     <dt>Cocar</dt><dd>Um cocar de penas exposto numa cúpula de vidro, no meio da sala.</dd>
+  </dl>
+  <div class="ph g4"><figure><img src="img/21bdab94.jpg" alt="Cerâmica, contas e pontas de flecha"><figcaption>Cerâmica, contas e pontas de flecha</figcaption></figure><figure><img src="img/mu-kozak.jpg" alt="Pablo ao lado dos retratos de Vladimir Kozák"><figcaption>Retratos de Vladimir Kozák</figcaption></figure><figure><img src="img/mu-cocar.jpg" alt="Pablo diante do cocar de penas"><figcaption>O cocar na cúpula de vidro</figcaption></figure></div>
+</div></section>
+
+<section class="s" aria-label="Museu: matriz indígena (continuação)"><div class="in">
+  <span class="tag">Objetos · Museu Paranaense 2/3</span>
+  <h2>A matriz indígena: vitrine, retrato e cocar <small class="cont">continuação</small></h2>
+  <dl>
     <dt>Caderno de campo</dt><dd>Anotações à mão sobre como erguer um rancho e o desenho de um machado de pedra, com palavras em língua indígena.</dd>
     <dt>Retomada da Imagem</dt><dd>Em 2021 e 2022, o museu chamou os artistas indígenas Denilson Baniwa e Gustavo Caboco para rever as fotografias de povos indígenas do acervo. Caboco, Wapichana nascido em Curitiba, também é um dos doze artistas da "Objeto Sujeito".</dd>
     <dt>Significado</dt><dd>Nas vitrines e nos retratos, o indígena ainda é visto por quem fotografou, coletou ou anotou. Mas o museu começou a passar a palavra: quando artistas indígenas releem o acervo, deixam de ser objeto e passam a ser sujeito.</dd>
   </dl>
-  <div class="ph g4"><figure><img src="img/21bdab94.jpg" alt="Cerâmica, contas e pontas de flecha"><figcaption>Cerâmica, contas e pontas de flecha</figcaption></figure><figure><img src="img/mu-kozak.jpg" alt="Pablo ao lado dos retratos de Vladimir Kozák"><figcaption>Retratos de Vladimir Kozák</figcaption></figure><figure><img src="img/mu-cocar.jpg" alt="Pablo diante do cocar de penas"><figcaption>O cocar na cúpula de vidro</figcaption></figure><figure><img src="img/mu-caderno.jpg" alt="Caderno de campo com desenho de machado de pedra"><figcaption>Caderno de campo</figcaption></figure></div>
+  <div class="ph"><figure><img src="img/mu-caderno.jpg" alt="Caderno de campo com desenho de machado de pedra"><figcaption>Caderno de campo</figcaption></figure></div>
 </div></section>
 
 <section class="s" aria-label="Museu: ciência e império"><div class="in">
@@ -445,9 +576,9 @@ apply();if(document.readyState==="loading")document.addEventListener("DOMContent
 </div></section>
 
 </main>
-<div class="bar" id="bar"></div><div class="looks" role="group" aria-label="Visual"><button data-l="base">Base</button><button data-l="a">Calçada dia</button></div><nav aria-label="Navegação">
+<div class="bar" id="bar"></div><nav aria-label="Navegação"><div class="looks" role="group" aria-label="Visual da P2"><span>Visual</span><button data-l="a">Antes</button><button data-l="site">Depois</button></div>
   <button id="prev" aria-label="Anterior">‹</button>
-  <div class="dots" id="dots"></div>
+  <div class="dots" id="dots"></div><span class="count" id="count" aria-live="polite"></span>
   <button id="next" aria-label="Próxima">›</button><button class="play" id="play">Tela cheia</button>
 </nav>
 <script>
@@ -456,7 +587,7 @@ const deck=document.getElementById('deck'),slides=[...deck.querySelectorAll(":sc
 dots.innerHTML=slides.map((_,i)=>`<button data-i="${i}" aria-label="Tela ${i+1}">${i+1}</button>`).join('');
 const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({inline:'start',block:'nearest'})};
 const cur=()=>Math.round(deck.scrollLeft/deck.clientWidth);
-const mark=()=>{const c=cur();dots.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',i===c))};
+const mark=()=>{const c=cur();const ct=document.getElementById('count');if(ct)ct.textContent=(c+1)+' / '+slides.length;dots.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',i===c))};
 deck.addEventListener('scroll',()=>requestAnimationFrame(mark));mark();
 document.documentElement.classList.add('js');
 slides.forEach(sl=>{let i=0;sl.querySelectorAll('.tag,h1,h2,.lead,.by,dt,dd,.tie,.note').forEach(el=>{el.style.transitionDelay=Math.min(i++*60,480)+'ms'})});
@@ -466,9 +597,14 @@ const bar=document.getElementById('bar');
 const prog=()=>{bar.style.width=((cur()+1)/slides.length*100)+'%'};deck.addEventListener('scroll',()=>requestAnimationFrame(prog));prog();
 
 
-const setLook=l=>{if(l==='base')document.documentElement.removeAttribute('data-look');else document.documentElement.dataset.look=l;document.querySelectorAll('.looks button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));try{localStorage.setItem('cwb-look',l)}catch(e){}};
+
+/* Cada tela cabe na janela: reduz a escala (zoom) da tela até caber; só rola se nem assim couber. */
+function fitAll(){const R=document.documentElement;R.classList.add('fitting');slides.forEach(s=>{const inn=s.querySelector('.in');if(!inn)return;inn.style.zoom='';s.classList.remove('scroll');let k=1;while(s.scrollHeight>s.clientHeight+4&&k>0.6){k=Math.round((k-0.03)*100)/100;inn.style.zoom=k}if(s.scrollHeight>s.clientHeight+4)s.classList.add('scroll')});R.classList.remove('fitting')}
+let fitT;window.addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(fitAll,120)});
+window.addEventListener('load',fitAll);if(document.fonts)document.fonts.ready.then(fitAll);
+const setLook=l=>{if(l==='base')document.documentElement.removeAttribute('data-look');else document.documentElement.dataset.look=l;document.querySelectorAll('.looks button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));try{localStorage.setItem('cwb-look2',l)}catch(e){};requestAnimationFrame(fitAll)};
 document.querySelector('.looks').onclick=e=>{const b=e.target.closest('button');if(b)setLook(b.dataset.l)};
-let L='a';try{L=localStorage.getItem('cwb-look')||'a'}catch(e){};if(L!=='base')L='a';setLook(L);
+let L='site';try{L=localStorage.getItem('cwb-look2')||'site'}catch(e){};if(L!=='a')L='site';setLook(L);
 document.getElementById('play').onclick=()=>{try{const d=document.documentElement;(document.fullscreenElement?document.exitFullscreen():d.requestFullscreen()).catch(()=>{})}catch(e){}};
 
 

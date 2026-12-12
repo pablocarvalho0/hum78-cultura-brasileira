@@ -1,0 +1,20 @@
+---
+import { site } from "@/data/schema";
+
+const { titulo, itens } = site.autoria;
+---
+
+<section class="mx-auto max-w-6xl px-4 py-10 sm:px-6" aria-labelledby="autoria-titulo">
+  <p class="mb-1 text-sm font-bold tracking-wide text-urucum uppercase">Autoria e IA</p>
+  <h2 id="autoria-titulo" class="mb-6 text-2xl sm:text-3xl">
+    {titulo}
+  </h2>
+  <div class="grid gap-3 md:grid-cols-2">
+    {itens.map((it) => (
+      <article class="rounded-xl border-l-4 border-urucum bg-card p-5 shadow-cartao" data-reveal>
+        <h3 class="mb-1 text-xl">{it.titulo}</h3>
+        <p class="m-0 text-[1rem]">{it.texto}</p>
+      </article>
+    ))}
+  </div>
+</section>

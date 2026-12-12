@@ -17,6 +17,7 @@ export const siteSchema = z.object({
     professora: z.string(),
   }),
   aluno: z.object({ nome: z.string(), curso: z.string() }),
+  intro: z.string().min(1),
   trabalhos: z
     .array(
       z.object({
@@ -30,6 +31,15 @@ export const siteSchema = z.object({
       }),
     )
     .length(3),
+  metodologia: z.object({
+    titulo: z.string(),
+    intro: z.string(),
+    passos: z.array(z.object({ titulo: z.string(), texto: z.string() })).min(1),
+  }),
+  autoria: z.object({
+    titulo: z.string(),
+    itens: z.array(z.object({ titulo: z.string(), texto: z.string() })).min(1),
+  }),
   rodape: z.object({ autoria: z.string(), ia: z.string() }),
 });
 

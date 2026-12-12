@@ -10,12 +10,14 @@ portfólio do exame (`/portfolio`). Publicado em https://pablocarvalho0.github.i
 - **Os trabalhos não se reescrevem.** Todo texto, foto, vídeo, legenda, autoria e fonte dos três
   artefatos originais é preservado. Não inventar fatos, datas, nomes nem reflexões. Só títulos de
   navegação podem ser reescritos.
+- Portfólio em voz impessoal (dez/2026: sem "eu" nem "a professora pediu"); editado direto no JSON.
 - A ficha e o portfólio vêm de `src/data/ficha.json` e `src/data/portfolio.json`, gerados por
   `scripts/extrai-fontes.py` a partir do HTML original em `source/` (fora do git). Corrigir conteúdo
   no artefato original e reextrair, não editar o JSON à mão.
-- A P2 (`public/p2-curitiba/`) é o original quase intacto. Mudanças permitidas e já feitas: os links
-  "← Voltar ao HUM-78" e "3 · Portfólio →", a chave do tema (`hum78-mode`, compartilhada com o
-  site) e a transição de página.
+- A P2 (`public/p2-curitiba/`) é o original com o texto intacto. Mudanças feitas: os links
+  "← Voltar ao HUM-78" e "3 · Portfólio →", a chave do tema (`hum78-mode`), a transição de página,
+  telas que cabem inteiras na janela (zoom automático, telas densas divididas em "continuação") e o
+  seletor Antes/Depois na barra de baixo ("Depois" = identidade visual do site, `cwb-look2`).
 - A ficha é em dupla com Gustavo Mônaco: manter a autoria dos dois.
 - Rodapé de todas as páginas: autoria e uso de IA declarado, copiados do portfólio (`site.json`).
 - **Grafismos só originais** (`Grafismo.astro`, `FundoLosangos.astro`). Nunca copiar grafismo de
@@ -39,7 +41,8 @@ portfólio do exame (`/portfolio`). Publicado em https://pablocarvalho0.github.i
 - Mobile first: 360px sem rolagem horizontal, toques ≥ 44px, vídeos com `playsinline`.
 - Tema: abre SEMPRE no claro, sem seguir o sistema. Escuro só pelo botão (ícone + "Escuro"/"Claro"),
   salvo em `localStorage["hum78-mode"]` (vale também na P2).
-- Navegação: a home é só "Trabalho final" + os 3 trabalhos (sem textão). Topo igual em todas as
+- Navegação: a home tem "Trabalho final", introdução curta, os 3 trabalhos, a metodologia (6 passos) e
+  "o que é autoral e onde entrou a IA" (conteúdo em `site.json`). Topo igual em todas as
   páginas internas: "← Voltar ao HUM-78", passos 1 · 2 · 3 e o tema. No fim de cada trabalho,
   `Proximo.astro` leva ao seguinte ou ao início. Troca de página com `@view-transition`.
 - Vídeos < 50 MB cada (o deploy falha se passar). Se precisar: `ffmpeg -i in.mp4 -c:v libx264

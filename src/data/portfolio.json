@@ -1,7 +1,7 @@
 {
   "meta": "HUM-78 Cultura Brasileira · Exame · ITA, 2º semestre de 2026",
-  "titulo": "O que aprendi em Cultura Brasileira",
-  "lead": "Saí de um conceito, <i>espaço × lugar</i>, apliquei esse conceito em dois inventários (um lugar meu no ITA e uma cidade que visitei) e entendi que cultura é território de disputa, de <i>Raízes do Brasil</i> ao 6×1.",
+  "titulo": "O aprendizado em Cultura Brasileira",
+  "lead": "O percurso parte de um conceito, <i>espaço × lugar</i>, aplicado em dois inventários (um lugar do dia a dia no ITA e uma cidade visitada), e chega à cultura como território de disputa, de <i>Raízes do Brasil</i> ao 6×1.",
   "quem": "<b>Pablo Carvalho do Nascimento dos Santos</b> · Engenharia de Computação, T27<br/>Profa. Zuleika Stefania Sabino Roque",
   "abas": [
     {
@@ -28,7 +28,7 @@
   "paineis": {
     "inicio": {
       "titulo": "Resumo",
-      "intro": "A professora pediu um portfólio que mostrasse o aprendizado das 16 semanas em três eixos: conceito (saber), procedimento (fazer) e atitude (ser e conviver). Cada aba deste portfólio é um desses eixos.",
+      "intro": "O aprendizado das 16 semanas, organizado em três eixos: conceito (saber), procedimento (fazer) e atitude (ser e conviver). Cada aba corresponde a um eixo.",
       "fichas": [],
       "eixos": [
         {
@@ -44,7 +44,7 @@
         {
           "rotulo": "Ser e conviver",
           "titulo": "Atitude",
-          "texto": "De onde eu venho, o lugar que me representa e o que muda no meu olhar."
+          "texto": "Origem, pertencimento e a mudança no olhar."
         }
       ],
       "trabalhos": [
@@ -66,11 +66,11 @@
       "percurso": [
         {
           "quando": "Agosto",
-          "html": "Apresentação da disciplina e carta de apresentação (25/08) sobre o que me trouxe à eletiva."
+          "html": "Apresentação da disciplina e carta de apresentação (25/08) sobre a motivação para cursar a eletiva."
         },
         {
           "quando": "Agosto e setembro",
-          "html": "Levantamento do que entendíamos por \"Brasil\" e leitura de <i>Raízes do Brasil</i>: patrimonialismo, personalismo e a confusão entre público e privado."
+          "html": "Levantamento do que a turma entendia por \"Brasil\" e leitura de <i>Raízes do Brasil</i>: patrimonialismo, personalismo e a confusão entre público e privado."
         },
         {
           "quando": "Setembro e outubro",
@@ -78,7 +78,7 @@
         },
         {
           "quando": "31/10 a 02/11",
-          "html": "Viagem a Curitiba, onde reuni o material do inventário da P2."
+          "html": "Viagem a Curitiba, onde foi reunido o material do inventário da P2."
         },
         {
           "quando": "Novembro",
@@ -86,28 +86,28 @@
         },
         {
           "quando": "Dezembro",
-          "html": "Este portfólio."
+          "html": "Portfólio do exame."
         }
       ]
     },
     "conceito": {
       "titulo": "Conceito",
-      "intro": "O que eu sei hoje e não sabia em agosto. Cada ficha tem um conceito central e a forma como eu o entendi.",
+      "intro": "Os conceitos construídos ao longo do semestre. Cada ficha traz um conceito central e a leitura feita dele.",
       "fichas": [
         {
           "codigo": "C-01",
           "titulo": "Espaço não é lugar",
-          "html": "<p>Espaço é a dimensão física. Lugar é o espaço somado à experiência de quem o vive. É dessa experiência que nascem subjetividade, identidade, memória e, por fim, patrimônio.</p>\n<p>Com isso, cultura brasileira deixou de ser, para mim, uma coisa única e pronta. Passou a ser um território de relações simbólicas, onde há conflito, resistência e disputa.</p>"
+          "html": "<p>Espaço é a dimensão física. Lugar é o espaço somado à experiência de quem o vive. É dessa experiência que nascem subjetividade, identidade, memória e, por fim, patrimônio.</p>\n<p>Com isso, a cultura brasileira deixa de ser uma coisa única e pronta e passa a ser um território de relações simbólicas, onde há conflito, resistência e disputa.</p>"
         },
         {
           "codigo": "C-02",
           "titulo": "<i>Raízes do Brasil</i>: ruptura ou permanência?",
-          "html": "<p>Sérgio Buarque de Holanda lê o Brasil a partir de uma formação rural, patriarcal e personalista. O \"homem cordial\" não é o brasileiro gentil: é o que age pelo coração, pelas relações pessoais, e por isso confunde o público com o privado.</p>\n<p>A linha do tempo que fizemos em aula ajudou a enxergar isso. Lei de Terras (1850), Ventre Livre (1871), Sexagenários (1885), Abolição (1888) e República (1889): muita mudança no papel, pouca ruptura na estrutura. Quem tinha terra continuou com ela, e quem foi libertado continuou sem.</p>"
+          "html": "<p>Sérgio Buarque de Holanda lê o Brasil a partir de uma formação rural, patriarcal e personalista. O \"homem cordial\" não é o brasileiro gentil: é o que age pelo coração, pelas relações pessoais, e por isso confunde o público com o privado.</p>\n<p>A linha do tempo construída em aula ajuda a enxergar isso. Lei de Terras (1850), Ventre Livre (1871), Sexagenários (1885), Abolição (1888) e República (1889): muita mudança no papel, pouca ruptura na estrutura. Quem tinha terra continuou com ela, e quem foi libertado continuou sem.</p>"
         },
         {
           "codigo": "C-03",
           "titulo": "Darcy Ribeiro e os \"Brasis\"",
-          "html": "<p>Em <i>O Povo Brasileiro</i>, o Brasil nasce do encontro (violento) das matrizes indígena, africana e europeia, formando um povo novo. Esse povo não é um só: são vários \"Brasis\", com o crioulo, o caboclo, o sertanejo, o caipira e o sulino.</p>\n<p>Foi aqui que eu me localizei: o Brasil caboclo é o da Amazônia, de onde eu venho. Darcy também não deixa esquecer a violência histórica e a responsabilidade das elites na desigualdade que veio dela.</p>"
+          "html": "<p>Em <i>O Povo Brasileiro</i>, o Brasil nasce do encontro (violento) das matrizes indígena, africana e europeia, formando um povo novo. Esse povo não é um só: são vários \"Brasis\", com o crioulo, o caboclo, o sertanejo, o caipira e o sulino.</p>\n<p>É aqui que aparece o Brasil caboclo, o da Amazônia, de onde vem o autor deste portfólio. Darcy também não deixa esquecer a violência histórica e a responsabilidade das elites na desigualdade que veio dela.</p>"
         },
         {
           "codigo": "C-04",
@@ -123,58 +123,58 @@
     },
     "procedimento": {
       "titulo": "Procedimento",
-      "intro": "O que eu fiz com os conceitos. Os dois inventários usam o modelo do IPHAN, mas em escalas diferentes: um lugar do meu dia a dia e uma cidade inteira.",
+      "intro": "A aplicação dos conceitos. Os dois inventários usam o modelo do IPHAN em escalas diferentes: um lugar do dia a dia e uma cidade inteira.",
       "fichas": [
         {
           "codigo": "P-01 · Lugares",
           "titulo": "Sala de Piano e Sala de Música do DepCult",
-          "html": "<p>Em dupla com o Gustavo Mônaco, preenchemos os 17 campos da ficha de Lugares sobre as duas salas de música do H8, mantidas pelo Departamento Cultural.</p>\n<ul>\n<li><b>Fonte primária:</b> achamos a origem da sala no jornal <i>O Iteano</i> nº 01, de 06/11/1984, que noticia a sala criada por alunos no lugar da antiga sala de xadrez.</li>\n<li><b>Material e imaterial juntos:</b> na parede da Sala de Piano está a partitura de \"A Cova Dela\", do Profeta Acyr, a canção que todo iteano aprende no trote. Gravamos uma versão em duo (piano e sax) na própria sala.</li>\n<li><b>Avaliação:</b> o que mantém o lugar vivo é o uso contínuo; o risco é a memória se perder a cada troca de gestão dos alunos.</li>\n</ul>\n<p><a class=\"link\" href=\"@/sala-de-musica/\">Abrir a ficha completa →</a></p>\n<p class=\"note\">Conceito aplicado: o espaço vira lugar pelo uso (C-01), e a memória da comunidade só sobrevive se alguém registrar (C-04).</p>"
+          "html": "<p>Em dupla com Gustavo Mônaco, foram preenchidos os 17 campos da ficha de Lugares sobre as duas salas de música do H8, mantidas pelo Departamento Cultural.</p>\n<ul>\n<li><b>Fonte primária:</b> a origem da sala foi encontrada no jornal <i>O Iteano</i> nº 01, de 06/11/1984, que noticia a sala criada por alunos no lugar da antiga sala de xadrez.</li>\n<li><b>Material e imaterial juntos:</b> na parede da Sala de Piano está a partitura de \"A Cova Dela\", do Profeta Acyr, a canção que todo iteano aprende no trote. Uma versão em duo (piano e sax) foi gravada na própria sala.</li>\n<li><b>Avaliação:</b> o que mantém o lugar vivo é o uso contínuo; o risco é a memória se perder a cada troca de gestão dos alunos.</li>\n</ul>\n<p><a class=\"link\" href=\"@/sala-de-musica/\">Abrir a ficha completa →</a></p>\n<p class=\"note\">Conceito aplicado: o espaço vira lugar pelo uso (C-01), e a memória da comunidade só sobrevive se alguém registrar (C-04).</p>"
         },
         {
           "codigo": "P-02 · Território",
           "titulo": "P2: Curitiba pelo que eu vivi",
-          "html": "<p>Inventário Participativo individual da viagem a Curitiba (31/10 a 02/11/2026), feita para a etapa nacional de um torneio nipo-brasileiro de vôlei.</p>\n<ul>\n<li><b>Ficha do Território</b> e fichas de categoria para a Feira do Largo da Ordem, a roda de choro em que toquei e o Museu Paranaense.</li>\n<li>No museu, o painel \"Objeto Sujeito\" mostrou na prática a disputa de narrativa: quem é exposto como objeto e quem fala como sujeito.</li>\n<li>O trabalho real foi ligar fichas independentes entre si e aos conceitos da disciplina.</li>\n</ul>\n<p><a class=\"link\" href=\"@/p2-curitiba/\">Abrir a P2 →</a></p>\n<p class=\"note\">Conceito aplicado: os \"Brasis\" de Darcy (C-03), aqui o Brasil sulino e das imigrações, e a cultura como disputa (C-04).</p>"
+          "html": "<p>Inventário Participativo individual da viagem a Curitiba (31/10 a 02/11/2026), feita para a etapa nacional de um torneio nipo-brasileiro de vôlei.</p>\n<ul>\n<li><b>Ficha do Território</b> e fichas de categoria para a Feira do Largo da Ordem, a roda de choro, com participação tocando junto, e o Museu Paranaense.</li>\n<li>No museu, o painel \"Objeto Sujeito\" mostrou na prática a disputa de narrativa: quem é exposto como objeto e quem fala como sujeito.</li>\n<li>O trabalho real foi ligar fichas independentes entre si e aos conceitos da disciplina.</li>\n</ul>\n<p><a class=\"link\" href=\"@/p2-curitiba/\">Abrir a P2 →</a></p>\n<p class=\"note\">Conceito aplicado: os \"Brasis\" de Darcy (C-03), aqui o Brasil sulino e das imigrações, e a cultura como disputa (C-04).</p>"
         },
         {
           "codigo": "P-03",
-          "titulo": "O método que levo dos dois",
-          "html": "<ul>\n<li>Procurar a fonte primária antes de escrever (o jornal de 1984, as placas, os painéis do museu).</li>\n<li>Separar o que é fato do que é interpretação minha.</li>\n<li>Tirar do trabalho o que eu não consegui comprovar, em vez de afirmar.</li>\n<li>Registrar com foto, vídeo e som, porque o patrimônio imaterial não cabe só em texto.</li>\n</ul>"
+          "titulo": "O método que fica dos dois",
+          "html": "<ul>\n<li>Procurar a fonte primária antes de escrever (o jornal de 1984, as placas, os painéis do museu).</li>\n<li>Separar o que é fato do que é interpretação.</li>\n<li>Tirar do trabalho o que não pôde ser comprovado, em vez de afirmar.</li>\n<li>Registrar com foto, vídeo e som, porque o patrimônio imaterial não cabe só em texto.</li>\n</ul>"
         },
         {
           "codigo": "P-04",
           "titulo": "Pontes com música e cinema",
-          "html": "<p>Ao longo das aulas, liguei os conceitos a obras que conheço: <i>Roots</i>, do Sepultura, e o Project46 no metal; <i>O Auto da Compadecida</i> e <i>Cine Holliúdy</i> no cinema. São exemplos de identidade regional que não pede licença ao centro, ou seja, cultura contra-hegemônica.</p>"
+          "html": "<p>Ao longo das aulas, os conceitos foram ligados a obras conhecidas: <i>Roots</i>, do Sepultura, e o Project46 no metal; <i>O Auto da Compadecida</i> e <i>Cine Holliúdy</i> no cinema. São exemplos de identidade regional que não pede licença ao centro, ou seja, cultura contra-hegemônica.</p>"
         }
       ]
     },
     "atitude": {
       "titulo": "Atitude",
-      "intro": "O que mudou em mim e na forma como convivo com os lugares e as pessoas.",
+      "intro": "O que muda na forma de conviver com os lugares e as pessoas.",
       "fichas": [
         {
           "codigo": "A-01",
-          "titulo": "De onde eu falo",
-          "html": "<p>Nasci em Porto Velho, em Rondônia, numa família de origem ribeirinha. Para a geração anterior à minha, estudar era o caminho para mudar de vida. Darcy me deu um nome para isso: eu sou do Brasil caboclo.</p>\n<p>Chegar ao ITA é, ao mesmo tempo, uma ruptura (eu estou aqui) e uma permanência (pouca gente de onde eu venho chega). A leitura de Sérgio Buarque me ajudou a não confundir uma coisa com a outra.</p>"
+          "titulo": "Lugar de fala",
+          "html": "<p>A origem é Porto Velho, em Rondônia, numa família de origem ribeirinha. Para a geração anterior, estudar era o caminho para mudar de vida. Darcy dá nome a isso: o Brasil caboclo.</p>\n<p>Chegar ao ITA é, ao mesmo tempo, uma ruptura (a chegada) e uma permanência (pouca gente dessa origem chega). A leitura de Sérgio Buarque ajuda a não confundir uma coisa com a outra.</p>"
         },
         {
           "codigo": "A-02",
-          "titulo": "O lugar que me representa",
-          "html": "<p>Escolhi a Sala de Música para a ficha porque é onde eu existo no ITA além da engenharia: estudo piano, ensaio com bandas e toco com amigos de outras turmas. Inventariar a sala me fez ver que ela é um patrimônio da comunidade, e não só uma sala com instrumentos.</p>"
+          "titulo": "Um lugar de pertencimento",
+          "html": "<p>A Sala de Música foi escolhida para a ficha por ser o lugar de existir no ITA além da engenharia: estudo de piano, ensaios com bandas e música com amigos de outras turmas. Inventariar a sala mostrou que ela é um patrimônio da comunidade, e não só uma sala com instrumentos.</p>"
         },
         {
           "codigo": "A-03",
           "titulo": "Um olhar que não desliga",
-          "html": "<p>A disciplina mudou o jeito como eu vivi Curitiba. Fui para jogar vôlei e voltei com um inventário: a feira, a roda de choro e o museu viraram fichas porque eu já olhava para eles como lugares, e não só como pontos turísticos.</p>"
+          "html": "<p>A disciplina mudou a forma de viver Curitiba. A viagem era para o vôlei e terminou num inventário: a feira, a roda de choro e o museu viraram fichas porque já eram vistos como lugares, e não só como pontos turísticos.</p>"
         },
         {
           "codigo": "A-04",
           "titulo": "Conviver",
-          "html": "<ul>\n<li>Fazer a ficha em dupla com o Gustavo, com quem também toco, juntou amizade e método.</li>\n<li>Tocar numa roda de choro de desconhecidos em Curitiba foi participar da cultura que eu estava registrando, e não só observar.</li>\n<li>A participação nas atividades de aula (carta, debates, seminários) foi onde os conceitos ganharam a voz dos colegas.</li>\n</ul>"
+          "html": "<ul>\n<li>Fazer a ficha em dupla com Gustavo Mônaco, parceiro também na música, juntou amizade e método.</li>\n<li>Tocar numa roda de choro de desconhecidos em Curitiba foi participar da cultura que estava sendo registrada, e não só observar.</li>\n<li>A participação nas atividades de aula (carta, debates, seminários) foi onde os conceitos ganharam a voz dos colegas.</li>\n</ul>"
         },
         {
           "codigo": "A-05",
           "titulo": "O que levo para a engenharia",
-          "html": "<p>Como engenheiro, vou construir sistemas, e sistemas também guardam (ou apagam) memória. A pergunta que levo da disciplina é simples: de quem é a narrativa que este registro conta, e quem ficou de fora dele?</p>"
+          "html": "<p>Na engenharia, sistemas também guardam (ou apagam) memória. A pergunta que fica da disciplina é simples: de quem é a narrativa que um registro conta, e quem ficou de fora dele?</p>"
         }
       ]
     },
@@ -189,8 +189,8 @@
         },
         {
           "codigo": "F-02",
-          "titulo": "Como usei inteligência artificial",
-          "html": "<p>Usei o Claude (Anthropic) como apoio: para passar a limpo as fotos do caderno, organizar o material nos três eixos, montar e diagramar as páginas e checar datas e fatos. As experiências, as escolhas dos bens inventariados, as fotos, os vídeos e as reflexões são minhas e do Gustavo, no caso da ficha em dupla.</p>"
+          "titulo": "Uso de inteligência artificial",
+          "html": "<p>O Claude (Anthropic) foi usado como apoio: para passar a limpo as fotos do caderno, organizar o material nos três eixos, montar e diagramar as páginas e checar datas e fatos. As experiências, as escolhas dos bens inventariados, as fotos, os vídeos e as reflexões são do autor e, na ficha em dupla, também de Gustavo Mônaco.</p>"
         }
       ]
     }

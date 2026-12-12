@@ -1,0 +1,30 @@
+---
+import Grafismo from "@/components/Grafismo.astro";
+import { site } from "@/data/schema";
+
+const { titulo, intro, passos } = site.metodologia;
+---
+
+<section class="mt-4 bg-argila" aria-labelledby="metodologia-titulo">
+  <Grafismo tipo="losangos" class="h-6" />
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <p class="mb-1 text-sm font-bold tracking-wide text-urucum uppercase">Metodologia</p>
+    <h2 id="metodologia-titulo" class="mb-2 text-2xl sm:text-3xl">
+      {titulo}
+    </h2>
+    <p class="mb-6 max-w-[62ch] text-jenipapo-2">{intro}</p>
+    <ol class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {passos.map((p, i) => (
+        <li class="flex gap-3 rounded-xl border border-border bg-card p-4" data-reveal>
+          <span class="grid size-10 flex-none place-items-center rounded-full bg-urucum font-display text-lg font-black text-accent-foreground">
+            {i + 1}
+          </span>
+          <span>
+            <b class="mb-1 block font-display text-xl leading-tight">{p.titulo}</b>
+            <span class="block text-[1rem]">{p.texto}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

@@ -15,6 +15,7 @@
     "nome": "Pablo Carvalho do Nascimento dos Santos",
     "curso": "Engenharia de Computação, T27"
   },
+  "intro": "Esta página reúne os trabalhos de HUM-78 Cultura Brasileira no semestre 2026/2. O fio que liga os três é um conceito, espaço × lugar: aplicado primeiro a um lugar do dia a dia no ITA (a Sala de Música), depois a uma cidade inteira (Curitiba), até chegar à cultura como território de disputa. O portfólio do exame consolida esse percurso em conceito, procedimento e atitude.",
   "trabalhos": [
     {
       "n": 1,
@@ -38,14 +39,65 @@
       "n": 3,
       "tipo": "Exame · Portfólio do aprendizado",
       "formato": "Individual",
-      "titulo": "O que aprendi em Cultura Brasileira",
+      "titulo": "O aprendizado em Cultura Brasileira",
       "frase": "O aprendizado das 16 semanas em três eixos: conceito (saber), procedimento (fazer) e atitude (ser e conviver).",
       "href": "portfolio/",
       "grafismo": "tranca"
     }
   ],
+  "metodologia": {
+    "titulo": "Como os trabalhos foram feitos",
+    "intro": "Primeiro a vivência, depois a análise, por último a IA. O mesmo método serviu à ficha da Sala de Música e à P2 de Curitiba.",
+    "passos": [
+      {
+        "titulo": "Vivência em campo",
+        "texto": "Participar, não só olhar: o uso diário da Sala de Música do ITA e três dias em Curitiba (31/10 a 02/11), na Copa Nikkei, na roda de choro, na feira e no museu."
+      },
+      {
+        "titulo": "Lente teórica",
+        "texto": "Os conceitos da disciplina vieram antes da análise: espaço e lugar, as matrizes de Darcy Ribeiro, patrimônio material e imaterial e as categorias do Inventário Participativo do IPHAN."
+      },
+      {
+        "titulo": "Fonte primária",
+        "texto": "Antes de escrever, a fonte: o jornal O Iteano nº 01 (1984), na ficha; as placas e os painéis do Museu Paranaense, na P2."
+      },
+      {
+        "titulo": "Fichas",
+        "texto": "Cada bem lido pelos mesmos campos das fichas do IPHAN (o que é, onde, quem faz, o que se viu, significado), separando fato de interpretação."
+      },
+      {
+        "titulo": "Checagem",
+        "texto": "Datas, nomes e fatos sem certeza foram conferidos em fontes públicas e nos registros fotografados. O que não teve fonte ficou de fora."
+      },
+      {
+        "titulo": "IA, por último",
+        "texto": "O Claude (Anthropic) entrou depois que o material e o raciocínio já existiam. Ideia nova sugerida pela IA só entrou depois de validada."
+      }
+    ]
+  },
+  "autoria": {
+    "titulo": "O que é autoral e onde entrou a IA",
+    "itens": [
+      {
+        "titulo": "O que é autoral",
+        "texto": "As vivências, a escolha dos bens inventariados, as fotos, os vídeos e a leitura de cada bem com os conceitos da disciplina. Na ficha da Sala de Música, a autoria é dividida com Gustavo Mônaco."
+      },
+      {
+        "titulo": "Onde entrou a IA",
+        "texto": "Organizar as anotações do caderno e do quadro, triar fotos e vídeos, buscar e confirmar informações sem certeza, cortar os vídeos e montar e diagramar as páginas."
+      },
+      {
+        "titulo": "Checagem",
+        "texto": "O que a IA não sabia ficou em branco até ser respondido por quem viveu. As fontes de cada trabalho estão listadas no próprio trabalho."
+      },
+      {
+        "titulo": "Por que importa",
+        "texto": "O inventário participativo propõe que a própria comunidade registre o seu patrimônio. Hoje esse registro passa por celular e IA: a ferramenta organiza, mas quem viveu é quem interpreta."
+      }
+    ]
+  },
   "rodape": {
     "autoria": "Pablo Carvalho do Nascimento dos Santos · Engenharia de Computação, T27 · HUM-78 Cultura Brasileira, ITA · dezembro de 2026",
-    "ia": "Usei o Claude (Anthropic) como apoio: para passar a limpo as fotos do caderno, organizar o material nos três eixos, montar e diagramar as páginas e checar datas e fatos. As experiências, as escolhas dos bens inventariados, as fotos, os vídeos e as reflexões são minhas e do Gustavo, no caso da ficha em dupla."
+    "ia": "O Claude (Anthropic) foi usado como apoio: para passar a limpo as fotos do caderno, organizar o material nos três eixos, montar e diagramar as páginas e checar datas e fatos. As experiências, as escolhas dos bens inventariados, as fotos, os vídeos e as reflexões são do autor e, na ficha em dupla, também de Gustavo Mônaco."
   }
 }
