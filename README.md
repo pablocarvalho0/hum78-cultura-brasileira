@@ -11,12 +11,12 @@ Stefania Sabino Roque), por **Pablo Carvalho do Nascimento dos Santos**, Engenha
 | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
 | ![Ficha da Sala de Música aberta num celular, com o logo do DepCult](docs/img/ficha-celular.png) | ![Portfólio do exame no tema escuro, com as abas Resumo, Conceito, Procedimento, Atitude e Fontes e IA](docs/img/portfolio-escuro.png) |
 
-| rota               | trabalho                                                                   | formato                   |
-| ------------------ | -------------------------------------------------------------------------- | ------------------------- |
-| `/`                | hub: a disciplina e os três trabalhos                                      |                           |
-| `/sala-de-musica/` | Ficha de bem cultural (Lugares): Sala de Piano e Sala de Música do DepCult | dupla, com Gustavo Mônaco |
-| `/p2-curitiba/`    | P2: Inventário Participativo de Curitiba (apresentação original)           | individual                |
-| `/portfolio/`      | Exame: portfólio do aprendizado                                            | individual                |
+| rota               | trabalho                                                                           | formato                   |
+| ------------------ | ---------------------------------------------------------------------------------- | ------------------------- |
+| `/`                | hub: os três trabalhos, como foram feitos e onde entrou a IA                       |                           |
+| `/sala-de-musica/` | Ficha de bem cultural (Lugares): Sala de Piano e Sala de Música do DepCult         | dupla, com Gustavo Mônaco |
+| `/p2-curitiba/`    | P2: Inventário Participativo de Curitiba (apresentação original, com Antes/Depois) | individual                |
+| `/portfolio/`      | Exame: portfólio do aprendizado                                                    | individual                |
 
 ## Rodar localmente
 
@@ -38,18 +38,23 @@ em `src/styles/theme.css`. A ficha e o portfólio são extraídos verbatim dos o
 **Sobre o `scripts/extrai-fontes.py`:** ele lê o HTML original dos artefatos em `source/`, que fica
 fora do git. **O build não precisa dele.** Os JSON gerados (`src/data/ficha.json` e
 `src/data/portfolio.json`) já estão versionados, então `npm ci && npm run build` funciona num clone
-limpo. O script só serve para reextrair se um trabalho original mudar.
+limpo. O script só serve para reextrair a ficha se o original mudar. **Não rode no portfólio:** ele
+foi passado para a voz impessoal direto no JSON, e reextrair desfaria isso.
 
 Deploy: GitHub Actions publica no Pages a cada push na `main`.
 
 ## Decisões (por que está feito assim)
 
-- **Os trabalhos não foram reescritos.** O texto da ficha e do portfólio é extraído por script, tal
-  como foi entregue, em vez de reescrito à mão para caber no site. Assim o site é uma nova
-  apresentação de trabalhos já avaliados, não uma nova versão deles. Só os títulos de navegação são
-  novos.
-- **A P2 continua quase intacta.** É a apresentação original. Só ganhou os links de volta ao hub e
-  para o portfólio, o tema compartilhado e a transição de página.
+- **Os trabalhos não foram reescritos.** O texto da ficha e do portfólio foi extraído por script,
+  tal como foi entregue, em vez de reescrito à mão para caber no site. Assim o site é uma nova
+  apresentação de trabalhos já avaliados, não uma nova versão deles. A única edição foi passar o
+  portfólio para a voz impessoal, sem mudar fatos nem reflexões.
+- **A P2 mantém o texto original.** Ganhou só o que a apresentação precisava para morar no site:
+  links de volta ao hub e para o portfólio, o tema compartilhado, telas que cabem inteiras na janela
+  e um seletor **Antes/Depois** que alterna entre o visual original e a identidade do site.
+- **A home mostra o método e a autoria.** Além dos três trabalhos, ela explica como foram feitos
+  (primeiro a vivência, depois a análise, por último a IA) e separa o que é autoral do que teve
+  apoio da IA.
 - **Grafismos originais, não copiados.** Grafismos como o Kusiwa wajãpi (registrado pelo IPHAN) e o
   Kene huni kuin são patrimônio desses povos. Usá-los como enfeite numa disciplina _sobre_ cultura
   brasileira seria contradizer o que ela ensina. Por isso as faixas do site (rio em zigue-zague,
