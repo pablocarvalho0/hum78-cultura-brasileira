@@ -39,7 +39,7 @@ export default function ThemeToggle() {
       type="button"
       onClick={alternar}
       aria-label={escuro ? "Mudar para o tema claro" : "Mudar para o tema escuro"}
-      className="inline-flex min-h-11 flex-none items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-semibold text-foreground shadow-sm transition-colors hover:bg-argila max-[359px]:px-2.5"
+      className="inline-flex min-h-11 flex-none items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-semibold text-foreground shadow-sm transition-colors hover:bg-argila max-[359px]:gap-1 max-[359px]:px-2"
     >
       {escuro ? <Sun className="size-4" aria-hidden /> : <Moon className="size-4" aria-hidden />}
       <span>{escuro ? "Claro" : "Escuro"}</span>
