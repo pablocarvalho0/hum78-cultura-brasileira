@@ -29,12 +29,12 @@ type Painel = (typeof paineis)["conceito"];
   <Grafismo tipo="tranca" class="h-7" />
 
   <nav
-    class="sticky top-0 z-30 border-b border-border bg-palha/95 backdrop-blur"
+    class="sticky top-16 z-30 border-b border-border bg-palha/95 backdrop-blur"
     aria-label="Seções do portfólio"
   >
     <div
       role="tablist"
-      class="mx-auto flex max-w-4xl gap-1 overflow-x-auto px-2 py-2 [scrollbar-width:none] sm:px-4"
+      class="trilho mx-auto flex max-w-4xl gap-1 overflow-x-auto px-2 py-2 [scrollbar-width:none] sm:px-4"
     >
       {abas.map((a, i) => (
         <a
@@ -174,7 +174,8 @@ type Painel = (typeof paineis)["conceito"];
     });
     if (rolar) {
       const topo = tabs.closest("nav")!;
-      window.scrollTo({ top: topo.offsetTop });
+      // o topo do site (64 px) fica preso acima das abas
+      window.scrollTo({ top: topo.offsetTop - 64 });
     }
   }
   window.addEventListener("hashchange", () => mostrar(true));

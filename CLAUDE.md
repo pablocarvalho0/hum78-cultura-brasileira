@@ -43,8 +43,14 @@ portfólio do exame (`/portfolio`). Publicado em https://pablocarvalho0.github.i
 - Tema: abre SEMPRE no claro, sem seguir o sistema. Escuro só pelo botão (ícone + "Escuro"/"Claro"),
   salvo em `localStorage["hum78-mode"]` (vale também na P2).
 - Navegação: a home tem "Trabalho final", introdução curta, os 3 trabalhos, a metodologia (6 passos) e
-  "o que é autoral e onde entrou a IA" (conteúdo em `site.json`). Topo igual em todas as
-  páginas internas: "← Voltar ao HUM-78", passos 1 · 2 · 3 e o tema. No fim de cada trabalho,
+  "o que é autoral e onde entrou a IA" (conteúdo em `site.json`).
+- **Padrão de navegação (dez/2026, WCAG 3.2.3):** o MESMO topo em todas as páginas, inclusive a P2
+  (cópia em HTML/CSS de `Cabecalho.astro`): "HUM-78 Início" à esquerda, 1 · 2 · 3 no meio com o
+  atual marcado, tema à direita; preso no topo. Abas internas (ficha, portfólio) ficam presas logo
+  abaixo (`top-16`), com a borda direita esmaecida quando rolam. Na P2, barra de baixo com
+  ‹ › + "n / 24 · nome da tela" (sem bolinhas) e uma tela final "Continuar".
+- Grafismos: depois do desenho animado, o tracejado é limpo (com `non-scaling-stroke`, sobrava um
+  corte antes da borda em telas largas/zoom). No fim de cada trabalho,
   `Proximo.astro` leva ao seguinte ou ao início. Troca de página com `@view-transition`.
 - Vídeos < 50 MB cada (o deploy falha se passar). Se precisar: `ffmpeg -i in.mp4 -c:v libx264
 -preset veryfast -crf 26 -vf scale=-2:720 -c:a aac -movflags +faststart out.mp4`.

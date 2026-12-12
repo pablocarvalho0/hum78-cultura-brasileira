@@ -85,11 +85,14 @@ const pretas = [1, 2, 4, 5, 6, 8, 9, 11, 12, 13, 15, 16];
     <Grafismo tipo="losangos" class="mt-6 h-8" />
 
     <!-- As quatro partes da ficha em abas (hash: #s1..#s4 ou o campo #f-...) -->
-    <div class="sticky top-0 z-30 border-b border-border bg-palha/95 backdrop-blur" data-abas-ficha>
+    <div
+      class="sticky top-16 z-30 border-b border-border bg-palha/95 backdrop-blur"
+      data-abas-ficha
+    >
       <div
         role="tablist"
         aria-label="Partes da ficha"
-        class="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-2 py-2 [scrollbar-width:none] sm:px-4"
+        class="trilho mx-auto flex max-w-6xl gap-1 overflow-x-auto px-2 py-2 [scrollbar-width:none] sm:px-4"
       >
         {ficha.secoes.map((s, i) => (
           <a
@@ -112,7 +115,7 @@ const pretas = [1, 2, 4, 5, 6, 8, 9, 11, 12, 13, 15, 16];
           id={s.id}
           role="tabpanel"
           aria-labelledby={`aba-${s.id}`}
-          class="scroll-mt-20 py-8"
+          class="scroll-mt-36 py-8"
           data-painel
         >
           <header class="mb-6 flex items-baseline gap-3">
@@ -124,7 +127,7 @@ const pretas = [1, 2, 4, 5, 6, 8, 9, 11, 12, 13, 15, 16];
               <article
                 id={c.id}
                 class:list={[
-                  "scroll-mt-24 rounded-2xl border p-5 sm:p-6",
+                  "scroll-mt-40 rounded-2xl border p-5 sm:p-6",
                   c.tipo === "historia"
                     ? "border-2 border-urucum bg-argila"
                     : "border-border bg-card",
